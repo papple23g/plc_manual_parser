@@ -1,9 +1,12 @@
 import base64
+import datetime
 import io
+import json
 import textwrap
 from pathlib import Path
 from typing import Literal
 
+from openai.lib.streaming.chat import ChatCompletionStream
 from PIL import Image
 from pydantic import BaseModel, Field
 
@@ -17,41 +20,49 @@ def get_img_uri(img: Image.Image) -> str:
     return f"data:image/jpeg;base64,{img_b64str}"
 
 
+def flush_print(stream: ChatCompletionStream) -> None:
+    for chunk_event in stream:
+        if chunk_event.type != "content.delta":
+            continue
+        print(chunk_event.delta, end="", flush=True)
+    print()
+
+
 class Measurement(BaseModel):
-    description:str
-    unit:str 
-    format:Literal["float", "int", "bool"] = Field(
-        ...,
-        description=textwrap.dedent("""\
+    description: str
+    unit: str
+    format: Literal["float", "int", "bool"] = Field(
+        ..., description=textwrap.dedent("""\
             經過formula計算後的**輸出**數值形式，如:
             - `float`：浮點數
             - `int`: 整數
             - `bool`: 布林值
         """).strip(),
     )
-    formula:str = Field(
-        ...,
-        description=textwrap.dedent("""\
+    formula: str = Field(
+        ..., description=textwrap.dedent("""\
             計算公式，需要參考一個點位(或以上)的原始資料進行計算，例如:
             - `X1001`: 直接使用點位1001的原始資料
             - `X1001*0.001`: 將點位1001的原始資料乘以0.001
             - `X1001*(10**X2000)`: 將點位1001的原始資料乘以10的點位2000的原始資料次方
-            - `(X1007<<(16*3)) + (X1008<<(16*2)) + (X1009<<(16*1)) + X1010`: 二進制位移運算
-            - `(X1001&0x0F) + ((X1001&0xF0)>>4)*10 + ((X1001&0xF00)>>8)*100 + ((X1001&0xF000)>>12)*1000`: BCD格式
-            - `X1038 & 0b0001`: 根據Bit位計算布林值
+            - `(X1007<<(16*3))+(X1008<<(16*2))+(X1009<<(16*1))+X1010`: 二進制位移運算
+            - `(X1001&0x0F)+((X1001&0xF0)>>4)*10+((X1001&0xF00)>>8)*100+((X1001&0xF000)>>12)*1000`: BCD格式
+            - `X1038&0b0001`: 根據Bit位計算布林值
         """).strip(),
     )
 
+
 class Measurements(BaseModel):
-    measurement_list: list[Measurement] 
+    measurement_list: list[Measurement]
 
 
 if __name__ == "__main__":
     model = (
-        # OpenaiModel.GPT_4O_MINI
-        OpenaiModel.O4_MINI
+        # OpenaiModel.GPT_4_1_MINI
+        # OpenaiModel.O4_MINI
+        OpenaiModel.O3
     )
-    openai_response = CLIENT.beta.chat.completions.parse(
+    with CLIENT.beta.chat.completions.stream(
         seed=42,
         model=model.value,
         response_format=Measurements,
@@ -83,34 +94,67 @@ if __name__ == "__main__":
                     請仔細分析圖片中的每一個細節，特別是備註和特殊計算說明，以確保輸出的準確性。
                 """).strip()
             }]
-            # 相關頁面資訊: 縮圖、內嵌圖片、文字
+            # # 相關頁面資訊: 縮圖、內嵌圖片、文字
+            # + [
+            #     {
+            #         "role": "user", "content": [
+            #             {"type": "text", "text": thumbnail_img_path.name},
+            #             {
+            #                 "type": "image_url",
+            #                 "image_url": {"url": get_img_uri(img=thumbnail_img), "detail": "high"},
+            #             },
+            #         ],
+            #     }
+            #     for thumbnail_img_path in [
+            #         Path(__file__).parent / "pdfs/智慧型電錶點位/page_1.png",
+            #         Path(__file__).parent / "pdfs/智慧型電錶點位/page_2.png",
+            #     ]
+            #     for thumbnail_img in [Image.open(thumbnail_img_path)]
+            # ]
+
+            # PDF
             + [
                 {
-                "role": "user", "content": [
-                    {"type": "text", "text": thumbnail_img_path.name},
-                    {
-                        "type": "image_url",
-                        "image_url": {"url": get_img_uri(img=thumbnail_img), "detail": "high"},
-                    },
-                ],
-            }
-                for thumbnail_img_path in [
-                    Path(__file__).parent / "pdfs/智慧型電錶點位/page_1.png",
-                    Path(__file__).parent / "pdfs/智慧型電錶點位/page_2.png",
-                ]
-                for thumbnail_img in [Image.open(thumbnail_img_path)]
+                    "role": "user", "content": [
+                        {
+                            "type": "file", "file": {
+                                "filename": page_pdf_path.name,
+                                "file_data": f"data:application/pdf;base64,{base64.b64encode(page_pdf_path.read_bytes()).decode()}",
+                            },
+                        }
+                        for page_pdf_path in [
+                            Path(__file__).parent /
+                            "pdfs/智慧型電錶點位/智慧型電錶點位.pdf",
+                        ]
+                    ],
+                }
             ]
+
         ),
-    )
-    response_message = openai_response.choices[0].message
-    measurements = response_message.parsed
-    if measurements is None:
-        raise ValueError(
-            f"Response parsing failed: {response_message.refusal}"
+    ) as stream:
+        # 迭代串流回應並印出每個 chunk
+        flush_print(stream)
+
+        # 獲取最終解析的結果
+        completion = stream.get_final_completion()
+        if (measurements := completion.choices[0].message.parsed) is None:
+            raise ValueError(
+                f"Response parsing failed: {completion.choices[0].message.refusal}"
+            )
+        now_dt_str = f"{datetime.datetime.now():%y%m%d_%H%M%S}"
+        output_measurements_json_path = (
+            Path(__file__).parent / "outputs"
+            / f"{now_dt_str}_{model.value}_measurements.json"
         )
-    for measurement in measurements.measurement_list:
-        print(f"描述: {measurement.description}")
-        print(f"單位: {measurement.unit}")
-        print(f"數值格式: {measurement.format}")
-        print(f"計算公式: {measurement.formula}")
-        print("-" * 40)
+        output_measurements_json_path.parent.mkdir(parents=True, exist_ok=True)
+        output_measurements_json_path.write_text(
+            json.dumps(
+                [
+                    measurement.model_dump(mode="json")
+                    for measurement in measurements.measurement_list
+                ],
+                ensure_ascii=False,
+                indent=4,
+            ),
+            encoding="utf-8",
+        )

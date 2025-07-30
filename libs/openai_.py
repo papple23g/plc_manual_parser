@@ -1,7 +1,7 @@
 import os
 from enum import StrEnum
 from pathlib import Path
-from typing import NamedTuple
+from typing import Literal, NamedTuple
 
 from dotenv import load_dotenv
 from openai import OpenAI
@@ -48,3 +48,48 @@ MODEL_NAME_TO_PRICES_DICT = {
     OpenaiModel.O3: Prices(2.00, 8.00),
     OpenaiModel.O4_MINI: Prices(1.10, 4.40),
 }
+
+
+if __name__ == '__main__':
+    from pydantic import BaseModel
+
+    class Person(BaseModel):
+        name: str
+        age: int
+        sex:  Literal['male', 'female']
+
+    model = (
+        OpenaiModel.GPT_4_1_MINI
+        # OpenaiModel.O4_MINI
+    )
+    # 使用 with 語句來正確處理 stream
+    with CLIENT.beta.chat.completions.stream(
+        seed=42,
+        model=model.value,
+        response_format=Person,
+        # 推理模型不需要溫度參數
+        **(
+            dict() if model.is_thinking_model else
+            dict(temperature=0.0)
+        ),
+        messages=[
+            {
+                "role": "user", "content": "小明今年18歲",
+            }
+        ],
+    ) as stream:
+        # 迭代串流回應並印出每個 chunk
+        for chunk_event in stream:
+            if chunk_event.type != 'content.delta':
+                continue
+            # 處理內容增量事件，使用 ANSI escape code 清除行並刷新
+            print(f"\x1b[2K\r{chunk_event.snapshot}", end="", flush=True)
+        print()
+
+        # 獲取最終解析的結果
+        completion = stream.get_final_completion()
+        if (person := completion.choices[0].message.parsed) is None:
+            raise ValueError(
+                f"Response parsing failed: {completion.choices[0].message.refusal}"
+            )
+        print(f"{person=}")

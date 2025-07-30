@@ -1,0 +1,404 @@
+[
+    {
+        "description": "Voltage",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1000*(10**X2000)"
+    },
+    {
+        "description": "Current",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1001*(10**X2001)"
+    },
+    {
+        "description": "Watt",
+        "unit": "W",
+        "format": "float",
+        "formula": "X1002*(10**X2002)"
+    },
+    {
+        "description": "Var",
+        "unit": "Var",
+        "format": "float",
+        "formula": "X1003*(10**X2002)"
+    },
+    {
+        "description": "VA",
+        "unit": "VA",
+        "format": "float",
+        "formula": "X1004*(10**X2002)"
+    },
+    {
+        "description": "PF",
+        "unit": "COS�c",
+        "format": "float",
+        "formula": "X1005*0.001"
+    },
+    {
+        "description": "Frequency",
+        "unit": "Hz",
+        "format": "float",
+        "formula": "X1006*0.01"
+    },
+    {
+        "description": "Watthour",
+        "unit": "WH",
+        "format": "int",
+        "formula": "(X1007<<(16*3))+(X1008<<(16*2))+(X1009<<(16*1))+X1010"
+    },
+    {
+        "description": "Varhour",
+        "unit": "VarH",
+        "format": "int",
+        "formula": "(X1012<<(16*3))+(X1013<<(16*2))+(X1014<<(16*1))+X1015"
+    },
+    {
+        "description": "Demandwatt",
+        "unit": "WD",
+        "format": "float",
+        "formula": "X1015*(10**X2002)"
+    },
+    {
+        "description": "V(R-S)Voltage",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1016*(10**X2000)"
+    },
+    {
+        "description": "V(S-T)Voltage",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1017*(10**X2000)"
+    },
+    {
+        "description": "V(T-R)Voltage",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1018*(10**X2000)"
+    },
+    {
+        "description": "V(R-N)Voltage",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1019*(10**X2000)"
+    },
+    {
+        "description": "V(S-N)Voltage",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1020*(10**X2000)"
+    },
+    {
+        "description": "V(T-N)Voltage",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1021*(10**X2000)"
+    },
+    {
+        "description": "I(R)Current",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1022*(10**X2001)"
+    },
+    {
+        "description": "I(S)Current",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1023*(10**X2001)"
+    },
+    {
+        "description": "I(T)Current",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1024*(10**X2001)"
+    },
+    {
+        "description": "NeutralCurrent",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1025*(10**X2001)"
+    },
+    {
+        "description": "W(R)Realpower,PhaseR",
+        "unit": "W",
+        "format": "float",
+        "formula": "X1026*(10**X2002)"
+    },
+    {
+        "description": "W(S)Realpower,PhaseS",
+        "unit": "W",
+        "format": "float",
+        "formula": "X1027*(10**X2002)"
+    },
+    {
+        "description": "W(T)Realpower,PhaseT",
+        "unit": "W",
+        "format": "float",
+        "formula": "X1028*(10**X2002)"
+    },
+    {
+        "description": "Var(R)Reactivepower,PhaseR",
+        "unit": "Var",
+        "format": "float",
+        "formula": "X1029*(10**X2002)"
+    },
+    {
+        "description": "Var(S)Reactivepower,PhaseS",
+        "unit": "Var",
+        "format": "float",
+        "formula": "X1030*(10**X2002)"
+    },
+    {
+        "description": "Var(T)Reactivepower,PhaseT",
+        "unit": "Var",
+        "format": "float",
+        "formula": "X1031*(10**X2002)"
+    },
+    {
+        "description": "VA(R)Apparentpower,PhaseR",
+        "unit": "VA",
+        "format": "float",
+        "formula": "X1032*(10**X2002)"
+    },
+    {
+        "description": "VA(S)Apparentpower,PhaseS",
+        "unit": "VA",
+        "format": "float",
+        "formula": "X1033*(10**X2002)"
+    },
+    {
+        "description": "VA(T)Apparentpower,PhaseT",
+        "unit": "VA",
+        "format": "float",
+        "formula": "X1034*(10**X2002)"
+    },
+    {
+        "description": "Powerfactor,PhaseR",
+        "unit": "COS�c",
+        "format": "float",
+        "formula": "X1035*0.001"
+    },
+    {
+        "description": "Powerfactor,PhaseS",
+        "unit": "COS�c",
+        "format": "float",
+        "formula": "X1036*0.001"
+    },
+    {
+        "description": "Powerfactor,PhaseT",
+        "unit": "COS�c",
+        "format": "float",
+        "formula": "X1037*0.001"
+    },
+    {
+        "description": "RelaystatusH1",
+        "unit": "bool",
+        "format": "bool",
+        "formula": "X1038&0b0001"
+    },
+    {
+        "description": "RelaystatusH2",
+        "unit": "bool",
+        "format": "bool",
+        "formula": "X1038&0b0010"
+    },
+    {
+        "description": "RelaystatusH3",
+        "unit": "bool",
+        "format": "bool",
+        "formula": "X1038&0b0100"
+    },
+    {
+        "description": "Digitalinput1",
+        "unit": "bool",
+        "format": "bool",
+        "formula": "X1039&0b0001"
+    },
+    {
+        "description": "Digitalinput2",
+        "unit": "bool",
+        "format": "bool",
+        "formula": "X1039&0b0010"
+    },
+    {
+        "description": "MaximumVoltage",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1050*(10**X2000)"
+    },
+    {
+        "description": "MaximumCurrent",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1051*(10**X2001)"
+    },
+    {
+        "description": "MaximumWatt",
+        "unit": "W",
+        "format": "float",
+        "formula": "X1052*(10**X2002)"
+    },
+    {
+        "description": "MaximumVar",
+        "unit": "Var",
+        "format": "float",
+        "formula": "X1053*(10**X2002)"
+    },
+    {
+        "description": "MaximumVA",
+        "unit": "VA",
+        "format": "float",
+        "formula": "X1054*(10**X2002)"
+    },
+    {
+        "description": "MaximumPF",
+        "unit": "COS�c",
+        "format": "float",
+        "formula": "X1055*0.001"
+    },
+    {
+        "description": "MaximumFrequency",
+        "unit": "Hz",
+        "format": "float",
+        "formula": "X1056*0.01"
+    },
+    {
+        "description": "MaximumDemandwatt",
+        "unit": "WD",
+        "format": "float",
+        "formula": "X1057*(10**X2002)"
+    },
+    {
+        "description": "MaximumV(R-S)Voltage",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1058*(10**X2000)"
+    },
+    {
+        "description": "MaximumV(S-T)Voltage",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1059*(10**X2000)"
+    },
+    {
+        "description": "MaximumV(T-R)Voltage",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1060*(10**X2000)"
+    },
+    {
+        "description": "MaximumV(R-N)Voltage",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1061*(10**X2000)"
+    },
+    {
+        "description": "MaximumV(S-N)Voltage",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1062*(10**X2000)"
+    },
+    {
+        "description": "MaximumV(T-N)Voltage",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1063*(10**X2000)"
+    },
+    {
+        "description": "MaximumI(R)Current",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1064*(10**X2001)"
+    },
+    {
+        "description": "MaximumI(S)Current",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1065*(10**X2001)"
+    },
+    {
+        "description": "MaximumI(T)Current",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1066*(10**X2001)"
+    },
+    {
+        "description": "MaximumNeutralCurrent",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1067*(10**X2001)"
+    },
+    {
+        "description": "MaximumW(R)Realpower,PhaseR",
+        "unit": "W",
+        "format": "float",
+        "formula": "X1068*(10**X2002)"
+    },
+    {
+        "description": "MaximumW(S)Realpower,PhaseS",
+        "unit": "W",
+        "format": "float",
+        "formula": "X1069*(10**X2002)"
+    },
+    {
+        "description": "MaximumW(T)Realpower,PhaseT",
+        "unit": "W",
+        "format": "float",
+        "formula": "X1070*(10**X2002)"
+    },
+    {
+        "description": "MaximumVar(R)Reactivepower,PhaseR",
+        "unit": "Var",
+        "format": "float",
+        "formula": "X1071*(10**X2002)"
+    },
+    {
+        "description": "MaximumVar(S)Reactivepower,PhaseS",
+        "unit": "Var",
+        "format": "float",
+        "formula": "X1072*(10**X2002)"
+    },
+    {
+        "description": "MaximumVar(T)Reactivepower,PhaseT",
+        "unit": "Var",
+        "format": "float",
+        "formula": "X1073*(10**X2002)"
+    },
+    {
+        "description": "MaximumVA(R)Apparentpower,PhaseR",
+        "unit": "VA",
+        "format": "float",
+        "formula": "X1074*(10**X2002)"
+    },
+    {
+        "description": "MaximumVA(S)Apparentpower,PhaseS",
+        "unit": "VA",
+        "format": "float",
+        "formula": "X1075*(10**X2002)"
+    },
+    {
+        "description": "MaximumVA(T)Apparentpower,PhaseT",
+        "unit": "VA",
+        "format": "float",
+        "formula": "X1076*(10**X2002)"
+    },
+    {
+        "description": "MaximumPf(R)Powerfactor,PhaseR",
+        "unit": "COS�c",
+        "format": "float",
+        "formula": "X1077*0.001"
+    },
+    {
+        "description": "MaximumPf(S)Powerfactor,PhaseS",
+        "unit": "COS�c",
+        "format": "float",
+        "formula": "X1078*0.001"
+    },
+    {
+        "description": "MaximumPf(T)Powerfactor,PhaseT",
+        "unit": "COS�c",
+        "format": "float",
+        "formula": "X1079*0.001"
+    }
+]
