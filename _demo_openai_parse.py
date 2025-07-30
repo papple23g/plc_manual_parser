@@ -6,11 +6,10 @@ import textwrap
 from pathlib import Path
 from typing import Literal
 
-from openai.lib.streaming.chat import ChatCompletionStream
 from PIL import Image
 from pydantic import BaseModel, Field
 
-from libs.openai_ import CLIENT, OpenaiModel
+from libs.openai_ import CLIENT, OpenaiModel, flush_print
 
 
 def get_img_uri(img: Image.Image) -> str:
@@ -20,24 +19,11 @@ def get_img_uri(img: Image.Image) -> str:
     return f"data:image/jpeg;base64,{img_b64str}"
 
 
-def flush_print(stream: ChatCompletionStream) -> None:
-    for chunk_event in stream:
-        if chunk_event.type != "content.delta":
-            continue
-        print(chunk_event.delta, end="", flush=True)
-    print()
-
-
 class Measurement(BaseModel):
     description: str
     unit: str
     format: Literal["float", "int", "bool"] = Field(
-        ..., description=textwrap.dedent("""\
-            經過formula計算後的**輸出**數值形式，如:
-            - `float`：浮點數
-            - `int`: 整數
-            - `bool`: 布林值
-        """).strip(),
+        ..., description="經過formula計算後的**輸出**數值形式",
     )
     formula: str = Field(
         ..., description=textwrap.dedent("""\
@@ -84,13 +70,10 @@ if __name__ == "__main__":
                     2.  **多暫存器組合**: 當一個測量值由多個連續的暫存器組成時（例如 `Σwatt hour` 由 `X1007` 到 `X1010` 組成），你必須使用位移運算 `(X_high<<(16*n)) + ... + X_low` 將它們組合成一個完整的 64 位元數值。
                     3.  **位元拆分 (最重要)**: 當一個暫存器（如 `X1038`）的不同位元 (bit) 代表不同的獨立狀態時（如 `Relay status H1`, `H2`, `H3`），你**必須**為每一個狀態建立一個獨立的 `Measurement` 項目。
                         - **範例**:
-                            - `Relay status H1` 的公式應為 `X1038 & 0b0001`
-                            - `Relay status H2` 的公式應為 `X1038 & 0b0010`
-                            - `Digital input 1` 的公式應為 `X1039 & 0b0001`
-                    4.  **格式精確**: `format` 欄位請嚴格使用 `float`、`int` 或 `bool`。
-                    5.  **公式統一**: 計算公式中的乘法請統一使用 `*` 運算子，例如 `X1005 * 0.001`，而不是 `X1005 / 1000`。
-                    6.  **布林公式**: 對於布林類型的測量點，其 `formula` **不應**包含 `bool()` 函數包裝。
-
+                            - `Relay status H1` 的公式應為 `X1038&0b0001`
+                            - `Relay status H2` 的公式應為 `X1038&0b0010`
+                            - `Digital input 1` 的公式應為 `X1039&0b0001`
+                    5.  **公式統一**: 計算公式中的乘法請統一使用 `*` 運算子，例如 `X1005*0.001`，而不是 `X1005/1000`。
                     請仔細分析圖片中的每一個細節，特別是備註和特殊計算說明，以確保輸出的準確性。
                 """).strip()
             }]

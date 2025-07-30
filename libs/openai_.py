@@ -5,11 +5,21 @@ from typing import Literal, NamedTuple
 
 from dotenv import load_dotenv
 from openai import OpenAI
+from openai.lib.streaming.chat import ChatCompletionStream
 
 load_dotenv(
     dotenv_path=Path(__file__).parent.parent / ".env",
     override=True,  # 覆蓋環境變數
 )
+
+
+def flush_print(stream: ChatCompletionStream) -> None:
+    for chunk_event in stream:
+        if chunk_event.type != "content.delta":
+            continue
+        print(chunk_event.delta, end="", flush=True)
+    print()
+
 
 CLIENT = OpenAI(
     api_key=os.getenv("OPENAI_API_KEY"),
@@ -34,7 +44,8 @@ class OpenaiModel(StrEnum):
 
 
 class Prices(NamedTuple):
-    """ 模型價格元組 (input, output) """
+    """ 模型價格元組 (input, output), 成本用量查詢: https://platform.openai.com/usage
+    """
     input: float  # 單位: USD per 1M tokens
     output: float  # 單位: USD per 1M tokens
 
@@ -79,12 +90,7 @@ if __name__ == '__main__':
         ],
     ) as stream:
         # 迭代串流回應並印出每個 chunk
-        for chunk_event in stream:
-            if chunk_event.type != 'content.delta':
-                continue
-            # 處理內容增量事件，使用 ANSI escape code 清除行並刷新
-            print(f"\x1b[2K\r{chunk_event.snapshot}", end="", flush=True)
-        print()
+        flush_print(stream)
 
         # 獲取最終解析的結果
         completion = stream.get_final_completion()
