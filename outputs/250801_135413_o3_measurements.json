@@ -1,0 +1,778 @@
+[
+    {
+        "address": "1000",
+        "description": "Σvoltage (total line-to-line RMS)",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1000*(10**X2000)"
+    },
+    {
+        "address": "1001",
+        "description": "Σcurrent (total RMS)",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1001*(10**X2001)"
+    },
+    {
+        "address": "1002",
+        "description": "Σwatt (total real power)",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "X1002*(10**X2002)"
+    },
+    {
+        "address": "1003",
+        "description": "Σvar (total reactive power)",
+        "access_mode": "R",
+        "unit": "Var",
+        "format": "float",
+        "formula": "X1003*(10**X2002)"
+    },
+    {
+        "address": "1004",
+        "description": "ΣVA (total apparent power)",
+        "access_mode": "R",
+        "unit": "VA",
+        "format": "float",
+        "formula": "X1004*(10**X2002)"
+    },
+    {
+        "address": "1005",
+        "description": "ΣPF (total power factor)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "float",
+        "formula": "X1005*0.001"
+    },
+    {
+        "address": "1006",
+        "description": "Frequency",
+        "access_mode": "R",
+        "unit": "Hz",
+        "format": "float",
+        "formula": "X1006*0.01"
+    },
+    {
+        "address": "1007-1010",
+        "description": "Σwatt hour (energy)",
+        "access_mode": "R",
+        "unit": "WH",
+        "format": "int",
+        "formula": "(X1007<<(16*3))+(X1008<<(16*2))+(X1009<<(16*1))+X1010"
+    },
+    {
+        "address": "1011-1014",
+        "description": "Σvar hour (reactive energy)",
+        "access_mode": "R",
+        "unit": "VarH",
+        "format": "int",
+        "formula": "(X1011<<(16*3))+(X1012<<(16*2))+(X1013<<(16*1))+X1014"
+    },
+    {
+        "address": "1015",
+        "description": "Σdemand watt (present demand)",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "X1015*(10**X2002)"
+    },
+    {
+        "address": "1016",
+        "description": "Voltage V (R-S)",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1016*(10**X2000)"
+    },
+    {
+        "address": "1017",
+        "description": "Voltage V (S-T)",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1017*(10**X2000)"
+    },
+    {
+        "address": "1018",
+        "description": "Voltage V (T-R)",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1018*(10**X2000)"
+    },
+    {
+        "address": "1019",
+        "description": "Voltage V (R-N)",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1019*(10**X2000)"
+    },
+    {
+        "address": "1020",
+        "description": "Voltage V (S-N)",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1020*(10**X2000)"
+    },
+    {
+        "address": "1021",
+        "description": "Voltage V (T-N)",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1021*(10**X2000)"
+    },
+    {
+        "address": "1022",
+        "description": "Current I (R)",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1022*(10**X2001)"
+    },
+    {
+        "address": "1023",
+        "description": "Current I (S)",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1023*(10**X2001)"
+    },
+    {
+        "address": "1024",
+        "description": "Current I (T)",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1024*(10**X2001)"
+    },
+    {
+        "address": "1025",
+        "description": "Neutral current",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1025*(10**X2001)"
+    },
+    {
+        "address": "1026",
+        "description": "Real power W (R)",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "X1026*(10**X2002)"
+    },
+    {
+        "address": "1027",
+        "description": "Real power W (S)",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "X1027*(10**X2002)"
+    },
+    {
+        "address": "1028",
+        "description": "Real power W (T)",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "X1028*(10**X2002)"
+    },
+    {
+        "address": "1029",
+        "description": "Reactive power Var (R)",
+        "access_mode": "R",
+        "unit": "Var",
+        "format": "float",
+        "formula": "X1029*(10**X2002)"
+    },
+    {
+        "address": "1030",
+        "description": "Reactive power Var (S)",
+        "access_mode": "R",
+        "unit": "Var",
+        "format": "float",
+        "formula": "X1030*(10**X2002)"
+    },
+    {
+        "address": "1031",
+        "description": "Reactive power Var (T)",
+        "access_mode": "R",
+        "unit": "Var",
+        "format": "float",
+        "formula": "X1031*(10**X2002)"
+    },
+    {
+        "address": "1032",
+        "description": "Apparent power VA (R)",
+        "access_mode": "R",
+        "unit": "VA",
+        "format": "float",
+        "formula": "X1032*(10**X2002)"
+    },
+    {
+        "address": "1033",
+        "description": "Apparent power VA (S)",
+        "access_mode": "R",
+        "unit": "VA",
+        "format": "float",
+        "formula": "X1033*(10**X2002)"
+    },
+    {
+        "address": "1034",
+        "description": "Apparent power VA (T)",
+        "access_mode": "R",
+        "unit": "VA",
+        "format": "float",
+        "formula": "X1034*(10**X2002)"
+    },
+    {
+        "address": "1035",
+        "description": "Power factor Pf (R)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "float",
+        "formula": "X1035*0.001"
+    },
+    {
+        "address": "1036",
+        "description": "Power factor Pf (S)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "float",
+        "formula": "X1036*0.001"
+    },
+    {
+        "address": "1037",
+        "description": "Power factor Pf (T)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "float",
+        "formula": "X1037*0.001"
+    },
+    {
+        "address": "1038",
+        "description": "Relay status H1",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "X1038&0b0001"
+    },
+    {
+        "address": "1038",
+        "description": "Relay status H2",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "X1038&0b0010"
+    },
+    {
+        "address": "1039",
+        "description": "Digital input 1",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "X1039&0b0001"
+    },
+    {
+        "address": "1039",
+        "description": "Digital input 2",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "X1039&0b0010"
+    },
+    {
+        "address": "1050",
+        "description": "Maximum Σvoltage",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1050*(10**X2000)"
+    },
+    {
+        "address": "1051",
+        "description": "Maximum Σcurrent",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1051*(10**X2001)"
+    },
+    {
+        "address": "1052",
+        "description": "Maximum Σwatt",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "X1052*(10**X2002)"
+    },
+    {
+        "address": "1053",
+        "description": "Maximum Σvar",
+        "access_mode": "R",
+        "unit": "Var",
+        "format": "float",
+        "formula": "X1053*(10**X2002)"
+    },
+    {
+        "address": "1054",
+        "description": "Maximum ΣVA",
+        "access_mode": "R",
+        "unit": "VA",
+        "format": "float",
+        "formula": "X1054*(10**X2002)"
+    },
+    {
+        "address": "1055",
+        "description": "Maximum ΣPf",
+        "access_mode": "R",
+        "unit": "",
+        "format": "float",
+        "formula": "X1055*0.001"
+    },
+    {
+        "address": "1056",
+        "description": "Maximum Frequency",
+        "access_mode": "R",
+        "unit": "Hz",
+        "format": "float",
+        "formula": "X1056*0.01"
+    },
+    {
+        "address": "1057",
+        "description": "Maximum Σdemand watt",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "X1057*(10**X2002)"
+    },
+    {
+        "address": "1058",
+        "description": "Maximum Voltage V (R-S)",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1058*(10**X2000)"
+    },
+    {
+        "address": "1059",
+        "description": "Maximum Voltage V (S-T)",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1059*(10**X2000)"
+    },
+    {
+        "address": "1060",
+        "description": "Maximum Voltage V (T-R)",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1060*(10**X2000)"
+    },
+    {
+        "address": "1061",
+        "description": "Maximum Voltage V (R-N)",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1061*(10**X2000)"
+    },
+    {
+        "address": "1062",
+        "description": "Maximum Voltage V (S-N)",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1062*(10**X2000)"
+    },
+    {
+        "address": "1063",
+        "description": "Maximum Voltage V (T-N)",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "X1063*(10**X2000)"
+    },
+    {
+        "address": "1064",
+        "description": "Maximum Current I (R)",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1064*(10**X2001)"
+    },
+    {
+        "address": "1065",
+        "description": "Maximum Current I (S)",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1065*(10**X2001)"
+    },
+    {
+        "address": "1066",
+        "description": "Maximum Current I (T)",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1066*(10**X2001)"
+    },
+    {
+        "address": "1067",
+        "description": "Maximum Neutral current",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "X1067*(10**X2001)"
+    },
+    {
+        "address": "1068",
+        "description": "Maximum real power W (R)",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "X1068*(10**X2002)"
+    },
+    {
+        "address": "1069",
+        "description": "Maximum real power W (S)",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "X1069*(10**X2002)"
+    },
+    {
+        "address": "1070",
+        "description": "Maximum real power W (T)",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "X1070*(10**X2002)"
+    },
+    {
+        "address": "1071",
+        "description": "Maximum reactive power Var (R)",
+        "access_mode": "R",
+        "unit": "Var",
+        "format": "float",
+        "formula": "X1071*(10**X2002)"
+    },
+    {
+        "address": "1072",
+        "description": "Maximum reactive power Var (S)",
+        "access_mode": "R",
+        "unit": "Var",
+        "format": "float",
+        "formula": "X1072*(10**X2002)"
+    },
+    {
+        "address": "1073",
+        "description": "Maximum reactive power Var (T)",
+        "access_mode": "R",
+        "unit": "Var",
+        "format": "float",
+        "formula": "X1073*(10**X2002)"
+    },
+    {
+        "address": "1074",
+        "description": "Maximum apparent power VA (R)",
+        "access_mode": "R",
+        "unit": "VA",
+        "format": "float",
+        "formula": "X1074*(10**X2002)"
+    },
+    {
+        "address": "1075",
+        "description": "Maximum apparent power VA (S)",
+        "access_mode": "R",
+        "unit": "VA",
+        "format": "float",
+        "formula": "X1075*(10**X2002)"
+    },
+    {
+        "address": "1076",
+        "description": "Maximum apparent power VA (T)",
+        "access_mode": "R",
+        "unit": "VA",
+        "format": "float",
+        "formula": "X1076*(10**X2002)"
+    },
+    {
+        "address": "1077",
+        "description": "Maximum power factor Pf (R)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "float",
+        "formula": "X1077*0.001"
+    },
+    {
+        "address": "1078",
+        "description": "Maximum power factor Pf (S)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "float",
+        "formula": "X1078*0.001"
+    },
+    {
+        "address": "1079",
+        "description": "Maximum power factor Pf (T)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "float",
+        "formula": "X1079*0.001"
+    },
+    {
+        "address": "2000",
+        "description": "Voltage scale factor V (exponent)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "int",
+        "formula": "X2000"
+    },
+    {
+        "address": "2001",
+        "description": "Current scale factor A (exponent)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "int",
+        "formula": "X2001"
+    },
+    {
+        "address": "2002",
+        "description": "Watt/Var/VA scale factor E (exponent)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "int",
+        "formula": "X2002"
+    },
+    {
+        "address": "2003",
+        "description": "Reversed (system wiring flag)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "int",
+        "formula": "X2003"
+    },
+    {
+        "address": "2004",
+        "description": "PT ratio (primary/secondary)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2004"
+    },
+    {
+        "address": "2005",
+        "description": "CT ratio (primary/secondary)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2005"
+    },
+    {
+        "address": "2006",
+        "description": "Power demand interval (minutes)",
+        "access_mode": "R/W",
+        "unit": "Minute",
+        "format": "int",
+        "formula": "X2006"
+    },
+    {
+        "address": "2007",
+        "description": "Relay type H2",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2007"
+    },
+    {
+        "address": "2008",
+        "description": "Relay H2 High-set value",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2008"
+    },
+    {
+        "address": "2009",
+        "description": "Relay H1 High-set value",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2009"
+    },
+    {
+        "address": "2010",
+        "description": "Reset Maximum Value command",
+        "access_mode": "W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2010"
+    },
+    {
+        "address": "2011",
+        "description": "Reset Maximum Demand command",
+        "access_mode": "W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2011"
+    },
+    {
+        "address": "2012",
+        "description": "Reset Energy Value command",
+        "access_mode": "W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2012"
+    },
+    {
+        "address": "2013",
+        "description": "Relay type H1",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2013"
+    },
+    {
+        "address": "2030",
+        "description": "D-MOD (display mode)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2030"
+    },
+    {
+        "address": "2031",
+        "description": "D-NUM (display number)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2031"
+    },
+    {
+        "address": "2032",
+        "description": "T-MOD (trend mode)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2032"
+    },
+    {
+        "address": "2033",
+        "description": "Reset S-TIM command",
+        "access_mode": "W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2033"
+    },
+    {
+        "address": "2034",
+        "description": "IP address octet 0",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2034"
+    },
+    {
+        "address": "2035",
+        "description": "IP address octet 1",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2035"
+    },
+    {
+        "address": "2036",
+        "description": "IP address octet 2",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2036"
+    },
+    {
+        "address": "2037",
+        "description": "IP address octet 3",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2037"
+    },
+    {
+        "address": "2038",
+        "description": "PORT NUM (Modbus-TCP port select)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2038"
+    },
+    {
+        "address": "2039",
+        "description": "Subnet mask octet 0",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2039"
+    },
+    {
+        "address": "2040",
+        "description": "Subnet mask octet 1",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2040"
+    },
+    {
+        "address": "2041",
+        "description": "Subnet mask octet 2",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2041"
+    },
+    {
+        "address": "2042",
+        "description": "Subnet mask octet 3",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2042"
+    },
+    {
+        "address": "2043",
+        "description": "Gateway octet 0",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2043"
+    },
+    {
+        "address": "2044",
+        "description": "Gateway octet 1",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2044"
+    },
+    {
+        "address": "2045",
+        "description": "Gateway octet 2",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2045"
+    },
+    {
+        "address": "2046",
+        "description": "Gateway octet 3",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2046"
+    }
+]

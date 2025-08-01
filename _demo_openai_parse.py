@@ -20,13 +20,23 @@ def get_img_uri(img: Image.Image) -> str:
 
 
 class Measurement(BaseModel):
+    address: str = Field(
+        ...,
+        description="點位的通訊地址，例如 '1001' 或 '1007-1010'",
+    )
     description: str
+    access_mode: Literal["R", "W", "R/W"] = Field(
+        ...,
+        description="點位的讀寫權限 (Read/Write)",
+    )
     unit: str
     format: Literal["float", "int", "bool"] = Field(
-        ..., description="經過formula計算後的**輸出**數值形式",
+        ...,
+        description="經過formula計算後的**輸出**數值形式",
     )
     formula: str = Field(
-        ..., description=textwrap.dedent("""\
+        ...,
+        description=textwrap.dedent("""\
             計算公式，需要參考一個點位(或以上)的原始資料進行計算，例如:
             - `X1001`: 直接使用點位1001的原始資料
             - `X1001*0.001`: 將點位1001的原始資料乘以0.001
@@ -44,9 +54,13 @@ class Measurements(BaseModel):
 
 if __name__ == "__main__":
     model = (
-        # OpenaiModel.GPT_4_1_MINI
+        OpenaiModel.GPT_4_1_MINI
         # OpenaiModel.O4_MINI
-        OpenaiModel.O3
+        # OpenaiModel.O3
+    )
+    page_pdf_path = (
+        Path(__file__).parent
+        / "pdfs/智慧型電錶點位/智慧型電錶點位.pdf"
     )
     with CLIENT.beta.chat.completions.stream(
         seed=42,
@@ -62,19 +76,26 @@ if __name__ == "__main__":
             [{
                 "role": "system",
                 "content": textwrap.dedent("""\
-                    你是一位細心且專業的資料工程師。你的任務是根據使用者提供的點位手冊圖片，精確地將內容轉換為結構化的測量點位列表。
+                    你是一位細心且專業的資料工程師。你的任務是根據使用者提供的**多頁**點位手冊文件，精確地將內容轉換為結構化的測量點位列表。
 
                     請嚴格遵守以下規則：
 
-                    1.  **完整性**: 確保手冊中提到的每一個測量點都被轉換，不能遺漏。
-                    2.  **多暫存器組合**: 當一個測量值由多個連續的暫存器組成時（例如 `Σwatt hour` 由 `X1007` 到 `X1010` 組成），你必須使用位移運算 `(X_high<<(16*n)) + ... + X_low` 將它們組合成一個完整的 64 位元數值。
-                    3.  **位元拆分 (最重要)**: 當一個暫存器（如 `X1038`）的不同位元 (bit) 代表不同的獨立狀態時（如 `Relay status H1`, `H2`, `H3`），你**必須**為每一個狀態建立一個獨立的 `Measurement` 項目。
+                    1.  **處理所有頁面**: 你必須處理 PDF 文件中的**每一頁**，確保所有點位都被完整解析，不能遺漏任何頁面的內容。
+                    2.  **欄位對應**:
+                        - `address`: 填入點位的通訊地址。如果一個測量值由多個連續的暫存器組成，請使用破折號 `-` 連接，例如 `1007-1010`。
+                        - `description`: 填入點位的描述。
+                        - `access_mode`: 根據「R/W」欄位填入 `R` (唯讀)、`W` (唯寫) 或 `R/W` (可讀寫)。
+                        - `unit`: 填入單位。
+                        - `format`: 根據計算後的輸出數值，填入 `float`、`int` 或 `bool`。
+                        - `formula`: 填入計算公式。
+                    3.  **多暫存器組合**: 當一個測量值由多個連續的暫存器組成時（例如 `Σwatt hour` 由 `X1007` 到 `X1010` 組成），你必須使用位移運算 `(X_high<<(16*n)) + ... + X_low` 將它們組合成一個完整的 64 位元數值。
+                    4.  **位元拆分 (最重要)**: 當一個暫存器（如 `X1038`）的不同位元 (bit) 代表不同的獨立狀態時（如 `Relay status H1`, `H2`），你**必須**為每一個狀態建立一個獨立的 `Measurement` 項目。
                         - **範例**:
                             - `Relay status H1` 的公式應為 `X1038&0b0001`
                             - `Relay status H2` 的公式應為 `X1038&0b0010`
-                            - `Digital input 1` 的公式應為 `X1039&0b0001`
                     5.  **公式統一**: 計算公式中的乘法請統一使用 `*` 運算子，例如 `X1005*0.001`，而不是 `X1005/1000`。
-                    請仔細分析圖片中的每一個細節，特別是備註和特殊計算說明，以確保輸出的準確性。
+
+                    請仔細分析文件中的每一個細節，特別是表格、備註和特殊計算說明，以確保輸出的準確性。
                 """).strip()
             }]
             # # 相關頁面資訊: 縮圖、內嵌圖片、文字
@@ -105,10 +126,6 @@ if __name__ == "__main__":
                                 "file_data": f"data:application/pdf;base64,{base64.b64encode(page_pdf_path.read_bytes()).decode()}",
                             },
                         }
-                        for page_pdf_path in [
-                            Path(__file__).parent /
-                            "pdfs/智慧型電錶點位/智慧型電錶點位.pdf",
-                        ]
                     ],
                 }
             ]
