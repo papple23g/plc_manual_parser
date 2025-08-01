@@ -1,0 +1,322 @@
+[
+    {
+        "address": "0",
+        "description": "Set Point Temperature (SP)",
+        "access_mode": "R/W",
+        "unit": "°C or °F",
+        "format": "float",
+        "formula": "X0*0.1"
+    },
+    {
+        "address": "1",
+        "description": "Temperature Unit (0: °C, 1: °F)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X1"
+    },
+    {
+        "address": "2",
+        "description": "Fan Mode (0: Auto, 1: Low, 2: Med., 3: Hi)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X2"
+    },
+    {
+        "address": "3",
+        "description": "Assigned Current Temperature (Used only when RS parameter is 2)",
+        "access_mode": "R/W",
+        "unit": "°C or °F",
+        "format": "float",
+        "formula": "X3*0.1"
+    },
+    {
+        "address": "4",
+        "description": "Working Mode (0: Cool Mode, 1: Heat Mode, 2: Ventilation @ Cool Mode, 3: Ventilation @ Heat Mode)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X4"
+    },
+    {
+        "address": "5",
+        "description": "Sleep Mode (0: Disable, 1: 0 Hr. Sleep, 2: 0.5 Hr. Sleep, 3: 1 Hr. Sleep, 4: 1.5 Hrs. Sleep, 5: 2 Hrs.)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X5"
+    },
+    {
+        "address": "6",
+        "description": "Timer Off (0~24 Hours Count Down, 25: Disable)",
+        "access_mode": "R/W",
+        "unit": "Hours",
+        "format": "int",
+        "formula": "X6"
+    },
+    {
+        "address": "7",
+        "description": "Running Time of Valve (Hours)",
+        "access_mode": "R/W",
+        "unit": "Hr",
+        "format": "int",
+        "formula": "X7"
+    },
+    {
+        "address": "8",
+        "description": "Running Time of Valve (Minutes)",
+        "access_mode": "R/W",
+        "unit": "Minute",
+        "format": "int",
+        "formula": "X8"
+    },
+    {
+        "address": "9",
+        "description": "Running Time of Valve (Seconds)",
+        "access_mode": "R/W",
+        "unit": "Sec",
+        "format": "int",
+        "formula": "X9"
+    },
+    {
+        "address": "10",
+        "description": "Unoccupied (ESI) Cooling Setpoint",
+        "access_mode": "R/W",
+        "unit": "°C or °F",
+        "format": "float",
+        "formula": "X10*0.1"
+    },
+    {
+        "address": "11",
+        "description": "Unoccupied (ESI) Heating Setpoint",
+        "access_mode": "R/W",
+        "unit": "°C or °F",
+        "format": "float",
+        "formula": "X11*0.1"
+    },
+    {
+        "address": "12",
+        "description": "Integral Time and Output Cycle Time",
+        "access_mode": "R/W",
+        "unit": "Sec",
+        "format": "int",
+        "formula": "X12"
+    },
+    {
+        "address": "15",
+        "description": "Low Limit for Set-Point Temperature",
+        "access_mode": "R/W",
+        "unit": "°C or °F",
+        "format": "float",
+        "formula": "X15*0.1"
+    },
+    {
+        "address": "16",
+        "description": "High Limit for Set-Point Temperature",
+        "access_mode": "R/W",
+        "unit": "°C or °F",
+        "format": "float",
+        "formula": "X16*0.1"
+    },
+    {
+        "address": "17",
+        "description": "Offset for Temperature Reading",
+        "access_mode": "R/W",
+        "unit": "°C or °F",
+        "format": "float",
+        "formula": "X17*0.1"
+    },
+    {
+        "address": "18",
+        "description": "Offset for Humidity Reading",
+        "access_mode": "R/W",
+        "unit": "%RH",
+        "format": "float",
+        "formula": "X18*0.1"
+    },
+    {
+        "address": "19",
+        "description": "LOCK Bit 0: MODE button, 1: Down buttons, 2: Up button (0: Unlock/enable, 1: Lock/disable)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X19"
+    },
+    {
+        "address": "20",
+        "description": "ESI Contact Definition (0: N.O. 1: N.C.)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "bool",
+        "formula": "X20"
+    },
+    {
+        "address": "21",
+        "description": "Present Temperature Source (0: Built-In Temp. Sensor, 1: Remote Temp. Sensor, 2: Assigned through Modbus)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X21"
+    },
+    {
+        "address": "22",
+        "description": "Display Present Value of Temperature, Set-Point or Dew-Point for Normal Displaying (0: Display PV)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X22"
+    },
+    {
+        "address": "23",
+        "description": "Door or Windows Contact Definition (0: N.O. 1: N.C.)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "bool",
+        "formula": "X23"
+    },
+    {
+        "address": "24",
+        "description": "Baud Rate (0: 1200 bps, 1: 2400 bps, 2: 4800 bps, 3: 9600 bps, 4: 11400 bps, 5: 19200 bps, 6: 38400 bps, 7: 57600 bps, 8: 115200 bps)",
+        "access_mode": "R/W",
+        "unit": "bps",
+        "format": "int",
+        "formula": "X24"
+    },
+    {
+        "address": "25",
+        "description": "Parity/Data/Stop Bits (0: E81, 1: O81, 2: N82, 3: N81)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X25"
+    },
+    {
+        "address": "26",
+        "description": "Modbus Node ID (1~255)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "X26"
+    },
+    {
+        "address": "0",
+        "description": "Current Temperature Reading",
+        "access_mode": "R",
+        "unit": "°C or °F",
+        "format": "float",
+        "formula": "X0*0.1"
+    },
+    {
+        "address": "1",
+        "description": "Current Relative Humidity",
+        "access_mode": "R",
+        "unit": "%RH",
+        "format": "float",
+        "formula": "X1*0.1"
+    },
+    {
+        "address": "2",
+        "description": "Current Dewpoint Temperature",
+        "access_mode": "R",
+        "unit": "°C or °F",
+        "format": "float",
+        "formula": "X2*0.1"
+    },
+    {
+        "address": "3",
+        "description": "Current Built-in Temperature Sensor Reading",
+        "access_mode": "R",
+        "unit": "°C or °F",
+        "format": "float",
+        "formula": "X3*0.1"
+    },
+    {
+        "address": "4",
+        "description": "Current Remote Temperature Sensor Reading",
+        "access_mode": "R",
+        "unit": "°C or °F",
+        "format": "float",
+        "formula": "X4*0.1"
+    },
+    {
+        "address": "0",
+        "description": "Status of Local ESI Contact (0: Room Occupied, 1: Room Unoccupied)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "X0&0b0001"
+    },
+    {
+        "address": "1",
+        "description": "Status of Window/Door (0: Door/Window Closed, 1: Door/Window Open)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "X1&0b0001"
+    },
+    {
+        "address": "2",
+        "description": "Status of Cooling/Heating Control Output (0: Close & Off, 1: Open & On)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "X2&0b0001"
+    },
+    {
+        "address": "3",
+        "description": "Status of Relay 1 (0: Off, 1: On)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "X3&0b0001"
+    },
+    {
+        "address": "4",
+        "description": "Status of Relay 2 (0: Off, 1: On)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "X4&0b0001"
+    },
+    {
+        "address": "5",
+        "description": "Status of Relay 3 (0: Off, 1: On)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "X5&0b0001"
+    },
+    {
+        "address": "6",
+        "description": "Status of Relay 4 (0: Off, 1: On)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "X6&0b0001"
+    },
+    {
+        "address": "7",
+        "description": "Status of Relay 5 (0: Off, 1: On)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "X7&0b0001"
+    },
+    {
+        "address": "8",
+        "description": "Status of Relay 6 (0: Off, 1: On)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "X8&0b0001"
+    },
+    {
+        "address": "9",
+        "description": "Status of Relay 7 (0: Off, 1: On)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "X9&0b0001"
+    }
+]

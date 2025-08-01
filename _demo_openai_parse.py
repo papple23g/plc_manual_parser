@@ -6,10 +6,11 @@ import textwrap
 from pathlib import Path
 from typing import Literal
 
+from loguru import logger
 from PIL import Image
 from pydantic import BaseModel, Field
 
-from libs.openai_ import CLIENT, OpenaiModel, flush_print
+from libs.openai_ import CLIENT, MODEL_NAME_TO_PRICES_DICT, OpenaiModel, flush_print
 
 
 def get_img_uri(img: Image.Image) -> str:
@@ -58,10 +59,14 @@ if __name__ == "__main__":
         # OpenaiModel.O4_MINI
         # OpenaiModel.O3
     )
-    page_pdf_path = (
-        Path(__file__).parent
-        / "pdfs/智慧型電錶點位/智慧型電錶點位.pdf"
+    pdf_dir_path = (
+        Path(__file__).parent / "pdfs"
+        # / "智慧型電錶點位" # 2頁
+        / "機櫃溫溼度手冊 SHM100 Series-operation manual"  # 12頁
+        # / "UPS點位" # 28頁
+        # / "盈正PDU點位" # 208頁
     )
+    pdf_path = next(pdf_dir_path.glob("*.pdf"))
     with CLIENT.beta.chat.completions.stream(
         seed=42,
         model=model.value,
@@ -73,63 +78,40 @@ if __name__ == "__main__":
         ),
         messages=(
             # 系統提詞
-            [{
-                "role": "system",
-                "content": textwrap.dedent("""\
-                    你是一位細心且專業的資料工程師。你的任務是根據使用者提供的**多頁**點位手冊文件，精確地將內容轉換為結構化的測量點位列表。
-
-                    請嚴格遵守以下規則：
-
-                    1.  **處理所有頁面**: 你必須處理 PDF 文件中的**每一頁**，確保所有點位都被完整解析，不能遺漏任何頁面的內容。
-                    2.  **欄位對應**:
-                        - `address`: 填入點位的通訊地址。如果一個測量值由多個連續的暫存器組成，請使用破折號 `-` 連接，例如 `1007-1010`。
-                        - `description`: 填入點位的描述。
-                        - `access_mode`: 根據「R/W」欄位填入 `R` (唯讀)、`W` (唯寫) 或 `R/W` (可讀寫)。
-                        - `unit`: 填入單位。
-                        - `format`: 根據計算後的輸出數值，填入 `float`、`int` 或 `bool`。
-                        - `formula`: 填入計算公式。
-                    3.  **多暫存器組合**: 當一個測量值由多個連續的暫存器組成時（例如 `Σwatt hour` 由 `X1007` 到 `X1010` 組成），你必須使用位移運算 `(X_high<<(16*n)) + ... + X_low` 將它們組合成一個完整的 64 位元數值。
-                    4.  **位元拆分 (最重要)**: 當一個暫存器（如 `X1038`）的不同位元 (bit) 代表不同的獨立狀態時（如 `Relay status H1`, `H2`），你**必須**為每一個狀態建立一個獨立的 `Measurement` 項目。
-                        - **範例**:
-                            - `Relay status H1` 的公式應為 `X1038&0b0001`
-                            - `Relay status H2` 的公式應為 `X1038&0b0010`
-                    5.  **公式統一**: 計算公式中的乘法請統一使用 `*` 運算子，例如 `X1005*0.001`，而不是 `X1005/1000`。
-
-                    請仔細分析文件中的每一個細節，特別是表格、備註和特殊計算說明，以確保輸出的準確性。
-                """).strip()
-            }]
-            # # 相關頁面資訊: 縮圖、內嵌圖片、文字
-            # + [
-            #     {
-            #         "role": "user", "content": [
-            #             {"type": "text", "text": thumbnail_img_path.name},
-            #             {
-            #                 "type": "image_url",
-            #                 "image_url": {"url": get_img_uri(img=thumbnail_img), "detail": "high"},
-            #             },
-            #         ],
-            #     }
-            #     for thumbnail_img_path in [
-            #         Path(__file__).parent / "pdfs/智慧型電錶點位/page_1.png",
-            #         Path(__file__).parent / "pdfs/智慧型電錶點位/page_2.png",
-            #     ]
-            #     for thumbnail_img in [Image.open(thumbnail_img_path)]
-            # ]
-
-            # PDF
-            + [
+            [
                 {
-                    "role": "user", "content": [
-                        {
-                            "type": "file", "file": {
-                                "filename": page_pdf_path.name,
-                                "file_data": f"data:application/pdf;base64,{base64.b64encode(page_pdf_path.read_bytes()).decode()}",
-                            },
-                        }
-                    ],
+                    "role": "system",
+                    "content": textwrap.dedent("""\
+                        你是一位細心且專業的資料工程師。你的任務是根據使用者提供的**多頁**點位手冊文件，精確地將內容轉換為結構化的測量點位列表。
+
+                        請嚴格遵守以下規則：
+
+                        1.  **處理所有頁面**: 你必須處理 PDF 文件中的**每一頁**，確保所有點位都被完整解析，不能遺漏任何頁面的內容。
+                        2.  **欄位對應**:
+                            - `address`: 填入點位的通訊地址。如果一個測量值由多個連續的暫存器組成，請使用破折號 `-` 連接，例如 `1007-1010`。
+                            - `description`: 填入點位的描述。
+                            - `access_mode`: 根據「R/W」欄位填入 `R` (唯讀)、`W` (唯寫) 或 `R/W` (可讀寫)。
+                            - `unit`: 填入單位。
+                            - `format`: 根據計算後的輸出數值，填入 `float`、`int` 或 `bool`。
+                            - `formula`: 填入計算公式。
+                        3.  **多暫存器組合**: 當一個測量值由多個連續的暫存器組成時（例如 `Σwatt hour` 由 `X1007` 到 `X1010` 組成），你必須使用位移運算 `(X_high<<(16*n)) + ... + X_low` 將它們組合成一個完整的 64 位元數值。
+                        4.  **位元拆分 (最重要)**: 當一個暫存器（如 `X1038`）的不同位元 (bit) 代表不同的獨立狀態時（如 `Relay status H1`, `H2`），你**必須**為每一個狀態建立一個獨立的 `Measurement` 項目。
+                            - **範例**:
+                                - `Relay status H1` 的公式應為 `X1038&0b0001`
+                                - `Relay status H2` 的公式應為 `X1038&0b0010`
+                        5.  **公式統一**: 計算公式中的乘法請統一使用 `*` 運算子，例如 `X1005*0.001`，而不是 `X1005/1000`。
+
+                        請仔細分析文件中的每一個細節，特別是表格、備註和特殊計算說明，以確保輸出的準確性。
+                    """).strip()
+                },
+                # PDF 文件內容
+                {
+                    "role": "user", "content": [{"type": "file", "file": {
+                        "filename": pdf_path.name,
+                        "file_data": f"data:application/pdf;base64,{base64.b64encode(pdf_path.read_bytes()).decode()}",
+                    }}]
                 }
             ]
-
         ),
     ) as stream:
         # 迭代串流回應並印出每個 chunk
@@ -141,10 +123,19 @@ if __name__ == "__main__":
             raise ValueError(
                 f"Response parsing failed: {completion.choices[0].message.refusal}"
             )
+
+        input_token_count = completion.usage.completion_tokens
+        output_token_count = completion.usage.completion_tokens
+        total_price = (
+            (input_token_count / 1_000_000) * MODEL_NAME_TO_PRICES_DICT[model].input  # noqa
+            + (output_token_count / 1_000_000) * MODEL_NAME_TO_PRICES_DICT[model].output  # noqa
+        )
+        logger.debug(f"Tokens: ▲{input_token_count} ▼{output_token_count}")
+        logger.debug(f"花費 ${total_price:.6f} USD")
         now_dt_str = f"{datetime.datetime.now():%y%m%d_%H%M%S}"
         output_measurements_json_path = (
             Path(__file__).parent / "outputs"
-            / f"{now_dt_str}_{model.value}_measurements.json"
+            / f"{now_dt_str}_{pdf_path.stem}_{model.value.replace('-', '')}_measurements.json"
         )
         output_measurements_json_path.parent.mkdir(parents=True, exist_ok=True)
         output_measurements_json_path.write_text(
