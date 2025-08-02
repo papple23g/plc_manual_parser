@@ -13,6 +13,13 @@ from pydantic import BaseModel, Field
 from libs.openai_ import CLIENT, MODEL_NAME_TO_PRICES_DICT, OpenaiModel, flush_print
 
 
+logger.add(
+    Path(__file__).parent / "logs" / "log.log",
+    rotation="1 day",
+    retention="7 days",
+    level="DEBUG",
+)
+
 def get_img_uri(img: Image.Image) -> str:
     img_bytes_io = io.BytesIO()
     img.convert("RGB").save(img_bytes_io, format="JPEG")
@@ -25,6 +32,26 @@ class Measurement(BaseModel):
         ...,
         description="點位的通訊地址，例如 '1001' 或 '1007-1010'",
     )
+    # address: int = Field(
+    #     ...,
+    #     # description="點位的通訊地址，例如 '1001' 或 '1007-1010'",
+    #     le=65535,
+    #     ge=0,
+    # )
+    # func_code : Literal["coil","di","ir","hr","D","無法確定"] = Field(
+    #     default="_", # `_` 代表未確定
+    #     description="點位的功能碼，分別代表線圈 (coil)、離散輸入 (di)、輸入暫存器 (ir)、保持暫存器 (hr) 或數字輸入 (D)",
+    #     _="""
+    #     ir: AI (Input Register)
+    #     hr: AO (Holding Register)
+    #     di: DI (Discrete Input)
+    #     coil: DO (Coil)
+    #     """
+    # )
+    # reason: str = Field(
+    #     default="",
+    #     description="點位的功能碼無法確定的原因，例如「無法從手冊中找到對應的功能碼」",
+    # )
     description: str
     access_mode: Literal["R", "W", "R/W"] = Field(
         ...,
@@ -55,15 +82,16 @@ class Measurements(BaseModel):
 
 if __name__ == "__main__":
     model = (
-        OpenaiModel.GPT_4_1_MINI
-        # OpenaiModel.O4_MINI
+        # OpenaiModel.GPT_4_1_MINI
+        OpenaiModel.O4_MINI
         # OpenaiModel.O3
     )
+    logger.debug(f"{model=}")
     pdf_dir_path = (
         Path(__file__).parent / "pdfs"
         # / "智慧型電錶點位" # 2頁
-        / "機櫃溫溼度手冊 SHM100 Series-operation manual"  # 12頁
-        # / "UPS點位" # 28頁
+        # / "機櫃溫溼度手冊 SHM100 Series-operation manual"  # 12頁
+        / "UPS點位"  # 28頁
         # / "盈正PDU點位" # 208頁
     )
     pdf_path = next(pdf_dir_path.glob("*.pdf"))
@@ -113,39 +141,42 @@ if __name__ == "__main__":
                 }
             ]
         ),
+        stream_options={"include_usage": True},
     ) as stream:
         # 迭代串流回應並印出每個 chunk
         flush_print(stream)
 
-        # 獲取最終解析的結果
-        completion = stream.get_final_completion()
-        if (measurements := completion.choices[0].message.parsed) is None:
-            raise ValueError(
-                f"Response parsing failed: {completion.choices[0].message.refusal}"
-            )
+    # 獲取最終解析的結果
+    completion = stream.get_final_completion()
+    if (measurements := completion.choices[0].message.parsed) is None:
+        raise ValueError(
+            f"Response parsing failed: {completion.choices[0].message.refusal}"
+        )
+    if completion.usage is None:
+        raise ValueError("Usage data not found in the response.")
 
-        input_token_count = completion.usage.completion_tokens
-        output_token_count = completion.usage.completion_tokens
-        total_price = (
-            (input_token_count / 1_000_000) * MODEL_NAME_TO_PRICES_DICT[model].input  # noqa
-            + (output_token_count / 1_000_000) * MODEL_NAME_TO_PRICES_DICT[model].output  # noqa
-        )
-        logger.debug(f"Tokens: ▲{input_token_count} ▼{output_token_count}")
-        logger.debug(f"花費 ${total_price:.6f} USD")
-        now_dt_str = f"{datetime.datetime.now():%y%m%d_%H%M%S}"
-        output_measurements_json_path = (
-            Path(__file__).parent / "outputs"
-            / f"{now_dt_str}_{pdf_path.stem}_{model.value.replace('-', '')}_measurements.json"
-        )
-        output_measurements_json_path.parent.mkdir(parents=True, exist_ok=True)
-        output_measurements_json_path.write_text(
-            json.dumps(
-                [
-                    measurement.model_dump(mode="json")
-                    for measurement in measurements.measurement_list
-                ],
-                ensure_ascii=False,
-                indent=4,
-            ),
-            encoding="utf-8",
-        )
+    input_token_count = completion.usage.prompt_tokens
+    output_token_count = completion.usage.completion_tokens
+    total_price = (
+        (input_token_count / 1_000_000) * MODEL_NAME_TO_PRICES_DICT[model].input  # noqa
+        + (output_token_count / 1_000_000) * MODEL_NAME_TO_PRICES_DICT[model].output  # noqa
+    )
+    logger.debug(f"Tokens: ▲{input_token_count} ▼{output_token_count}")
+    logger.debug(f"花費 ${total_price:.6f} USD")
+    now_dt_str = f"{datetime.datetime.now():%y%m%d_%H%M%S}"
+    output_measurements_json_path = (
+        Path(__file__).parent / "outputs"
+        / f"{now_dt_str}_{pdf_path.stem}_{model.value.replace('-', '')}_measurements.json"
+    )
+    output_measurements_json_path.parent.mkdir(parents=True, exist_ok=True)
+    output_measurements_json_path.write_text(
+        json.dumps(
+            [
+                measurement.model_dump(mode="json")
+                for measurement in measurements.measurement_list
+            ],
+            ensure_ascii=False,
+            indent=4,
+        ),
+        encoding="utf-8",
+    )

@@ -1,0 +1,4 @@
+2025-08-03 06:28:24.045 | DEBUG    | __main__:<module>:89 - model=<OpenaiModel.O4_MINI: 'o4-mini'>
+2025-08-03 06:30:01.339 | DEBUG    | __main__:<module>:164 - Tokens: ▲5794 ▼9557
+2025-08-03 06:30:01.340 | DEBUG    | __main__:<module>:165 - 花費 $0.048424 USD
+2025-08-03 06:30:01 C:\..\250705 小段合作案_ 點位手冊結構化輸出\250729 pdf_imgs_openai_parse ( 103.47 s)

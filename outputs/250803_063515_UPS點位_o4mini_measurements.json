@@ -1,0 +1,330 @@
+[
+    {
+        "address": "0040",
+        "description": "Output load rate",
+        "access_mode": "R",
+        "unit": "%",
+        "format": "int",
+        "formula": "X0040"
+    },
+    {
+        "address": "0041",
+        "description": "Output load rate L1",
+        "access_mode": "R",
+        "unit": "%",
+        "format": "int",
+        "formula": "X0041"
+    },
+    {
+        "address": "0042",
+        "description": "Output load rate L2",
+        "access_mode": "R",
+        "unit": "%",
+        "format": "int",
+        "formula": "X0042"
+    },
+    {
+        "address": "0043",
+        "description": "Output load rate L3",
+        "access_mode": "R",
+        "unit": "%",
+        "format": "int",
+        "formula": "X0043"
+    },
+    {
+        "address": "0044",
+        "description": "Output Apparent Power",
+        "access_mode": "R",
+        "unit": "kVA",
+        "format": "float",
+        "formula": "X0044*0.1"
+    },
+    {
+        "address": "0045",
+        "description": "Output Active Power",
+        "access_mode": "R",
+        "unit": "kW",
+        "format": "float",
+        "formula": "X0045*0.1"
+    },
+    {
+        "address": "0046",
+        "description": "Output current L1",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "X0046*0.1"
+    },
+    {
+        "address": "0047",
+        "description": "Output current L2",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "X0047*0.1"
+    },
+    {
+        "address": "0048",
+        "description": "Output current L3",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "X0048*0.1"
+    },
+    {
+        "address": "004A",
+        "description": "Output voltage L1",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "int",
+        "formula": "X004A"
+    },
+    {
+        "address": "004B",
+        "description": "Output voltage L2",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "int",
+        "formula": "X004B"
+    },
+    {
+        "address": "004C",
+        "description": "Output voltage L3",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "int",
+        "formula": "X004C"
+    },
+    {
+        "address": "004D",
+        "description": "Output frequency",
+        "access_mode": "R",
+        "unit": "Hz",
+        "format": "float",
+        "formula": "X004D*0.1"
+    },
+    {
+        "address": "004E",
+        "description": "Output crest factor",
+        "access_mode": "R",
+        "unit": "",
+        "format": "float",
+        "formula": "X004E*0.1"
+    },
+    {
+        "address": "004F",
+        "description": "Ambient Temperature",
+        "access_mode": "R",
+        "unit": "°C",
+        "format": "float",
+        "formula": "X004F*0.1"
+    },
+    {
+        "address": "0050",
+        "description": "Battery voltage string +",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "X0050*0.1"
+    },
+    {
+        "address": "0052",
+        "description": "Battery current string +",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "X0052*0.1"
+    },
+    {
+        "address": "0056",
+        "description": "Battery capacity",
+        "access_mode": "R",
+        "unit": "%",
+        "format": "int",
+        "formula": "X0056"
+    },
+    {
+        "address": "0057",
+        "description": "Battery capacity Ah",
+        "access_mode": "R",
+        "unit": "Ah",
+        "format": "float",
+        "formula": "X0057*0.1"
+    },
+    {
+        "address": "0058",
+        "description": "Remaining backup time",
+        "access_mode": "R",
+        "unit": "Mn",
+        "format": "int",
+        "formula": "X0058"
+    },
+    {
+        "address": "005A",
+        "description": "Battery temperature",
+        "access_mode": "R",
+        "unit": "°C",
+        "format": "int",
+        "formula": "X005A"
+    },
+    {
+        "address": "0060",
+        "description": "Rectifier input supply volt. L1",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "int",
+        "formula": "X0060"
+    },
+    {
+        "address": "0061",
+        "description": "Rectifier input supply volt. L2",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "int",
+        "formula": "X0061"
+    },
+    {
+        "address": "0062",
+        "description": "Rectifier input supply volt. L3",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "int",
+        "formula": "X0062"
+    },
+    {
+        "address": "0063",
+        "description": "Rectifier input supply freq.",
+        "access_mode": "R",
+        "unit": "Hz",
+        "format": "float",
+        "formula": "X0063*0.1"
+    },
+    {
+        "address": "0067",
+        "description": "Bypass input supply voltage L1",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "int",
+        "formula": "X0067"
+    },
+    {
+        "address": "0068",
+        "description": "Bypass input supply voltage L2",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "int",
+        "formula": "X0068"
+    },
+    {
+        "address": "0069",
+        "description": "Bypass input supply voltage L3",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "int",
+        "formula": "X0069"
+    },
+    {
+        "address": "006A",
+        "description": "Bypass input supply freq.",
+        "access_mode": "R",
+        "unit": "Hz",
+        "format": "float",
+        "formula": "X006A*0.1"
+    },
+    {
+        "address": "0070",
+        "description": "Output Apparent Power L1",
+        "access_mode": "R",
+        "unit": "kVA",
+        "format": "float",
+        "formula": "X0070*0.1"
+    },
+    {
+        "address": "0071",
+        "description": "Output Apparent Power L2",
+        "access_mode": "R",
+        "unit": "kVA",
+        "format": "float",
+        "formula": "X0071*0.1"
+    },
+    {
+        "address": "0072",
+        "description": "Output Apparent Power L3",
+        "access_mode": "R",
+        "unit": "kVA",
+        "format": "float",
+        "formula": "X0072*0.1"
+    },
+    {
+        "address": "0073",
+        "description": "Output Active Power L1",
+        "access_mode": "R",
+        "unit": "kW",
+        "format": "float",
+        "formula": "X0073*0.1"
+    },
+    {
+        "address": "0074",
+        "description": "Output Active Power L2",
+        "access_mode": "R",
+        "unit": "kW",
+        "format": "float",
+        "formula": "X0074*0.1"
+    },
+    {
+        "address": "0075",
+        "description": "Output Active Power L3",
+        "access_mode": "R",
+        "unit": "kW",
+        "format": "float",
+        "formula": "X0075*0.1"
+    },
+    {
+        "address": "0076",
+        "description": "Output voltage U12",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "int",
+        "formula": "X0076"
+    },
+    {
+        "address": "0077",
+        "description": "Output voltage U23",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "int",
+        "formula": "X0077"
+    },
+    {
+        "address": "0078",
+        "description": "Output voltage U31",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "int",
+        "formula": "X0078"
+    },
+    {
+        "address": "0079",
+        "description": "Output power factor L1",
+        "access_mode": "R",
+        "unit": "PF",
+        "format": "float",
+        "formula": "X0079*0.01"
+    },
+    {
+        "address": "007A",
+        "description": "Output power factor L2",
+        "access_mode": "R",
+        "unit": "PF",
+        "format": "float",
+        "formula": "X007A*0.01"
+    },
+    {
+        "address": "007B",
+        "description": "Output power factor L3",
+        "access_mode": "R",
+        "unit": "PF",
+        "format": "float",
+        "formula": "X007B*0.01"
+    }
+]
