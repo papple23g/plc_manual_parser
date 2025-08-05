@@ -1,0 +1,9 @@
+2025-08-05 15:14:42.404 | DEBUG    | __main__:<module>:110 - model=<OpenaiModel.O4_MINI: 'o4-mini'>
+2025-08-05 15:15:51.795 | DEBUG    | __main__:<module>:171 - Tokens: ▲6303 ▼6466
+2025-08-05 15:15:51.796 | DEBUG    | __main__:<module>:172 - 花費 $0.035384 USD
+2025-08-05 15:31:55.804 | DEBUG    | __main__:<module>:109 - model=<OpenaiModel.O4_MINI: 'o4-mini'>
+2025-08-05 15:33:09.533 | DEBUG    | __main__:<module>:177 - Tokens: ▲6586 ▼7232
+2025-08-05 15:33:09.534 | DEBUG    | __main__:<module>:178 - 花費 $0.039065 USD
+2025-08-05 15:34:43.125 | DEBUG    | __main__:<module>:109 - model=<OpenaiModel.O3: 'o3'>
+2025-08-05 15:36:57.359 | DEBUG    | __main__:<module>:177 - Tokens: ▲6308 ▼6897
+2025-08-05 15:36:57.360 | DEBUG    | __main__:<module>:178 - 花費 $0.067792 USD
