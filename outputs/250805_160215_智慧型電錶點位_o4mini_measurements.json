@@ -6,7 +6,7 @@
         "access_mode": "R",
         "unit": "V",
         "format": "float",
-        "formula": "{AI.1000}*(10**({AI.2000}))"
+        "formula": "{AI.1000}*(10**({AO.2000}))"
     },
     {
         "func_code": "AI",
@@ -15,7 +15,7 @@
         "access_mode": "R",
         "unit": "A",
         "format": "float",
-        "formula": "{AI.1001}*(10**({AI.2001}))"
+        "formula": "{AI.1001}*(10**({AO.2001}))"
     },
     {
         "func_code": "AI",
@@ -24,7 +24,7 @@
         "access_mode": "R",
         "unit": "W",
         "format": "float",
-        "formula": "{AI.1002}*(10**({AI.2002}))"
+        "formula": "{AI.1002}*(10**({AO.2002}))"
     },
     {
         "func_code": "AI",
@@ -33,7 +33,7 @@
         "access_mode": "R",
         "unit": "Var",
         "format": "float",
-        "formula": "{AI.1003}*(10**({AI.2002}))"
+        "formula": "{AI.1003}*(10**({AO.2002}))"
     },
     {
         "func_code": "AI",
@@ -42,7 +42,7 @@
         "access_mode": "R",
         "unit": "VA",
         "format": "float",
-        "formula": "{AI.1004}*(10**({AI.2002}))"
+        "formula": "{AI.1004}*(10**({AO.2002}))"
     },
     {
         "func_code": "AI",
@@ -67,7 +67,7 @@
         "reason": "",
         "description": "Σwatt hour",
         "access_mode": "R",
-        "unit": "WH",
+        "unit": "Wh",
         "format": "int",
         "formula": "{AI.1007}<<(16*3)+{AI.1008}<<(16*2)+{AI.1009}<<(16*1)+{AI.1010}"
     },
@@ -76,9 +76,9 @@
         "reason": "",
         "description": "Σvar hour",
         "access_mode": "R",
-        "unit": "VarH",
+        "unit": "Varh",
         "format": "int",
-        "formula": "{AI.1011}<<(16*2)+{AI.1012}<<(16*1)+{AI.1013}"
+        "formula": "{AI.1011}<<(16*3)+{AI.1012}<<(16*2)+{AI.1013}<<(16*1)+{AI.1014}"
     },
     {
         "func_code": "AI",
@@ -87,88 +87,88 @@
         "access_mode": "R",
         "unit": "WD",
         "format": "float",
-        "formula": "{AI.1014}*(10**({AI.2002}))"
+        "formula": "{AI.1015}*(10**({AO.2002}))"
     },
     {
         "func_code": "AI",
         "reason": "",
-        "description": "V (R-S) Voltage",
+        "description": "V (R-S)",
         "access_mode": "R",
         "unit": "V",
         "format": "float",
-        "formula": "{AI.1016}*(10**({AI.2000}))"
+        "formula": "{AI.1016}*(10**({AO.2000}))"
     },
     {
         "func_code": "AI",
         "reason": "",
-        "description": "V (S-T) Voltage",
+        "description": "V (S-T)",
         "access_mode": "R",
         "unit": "V",
         "format": "float",
-        "formula": "{AI.1017}*(10**({AI.2000}))"
+        "formula": "{AI.1017}*(10**({AO.2000}))"
     },
     {
         "func_code": "AI",
         "reason": "",
-        "description": "V (T-R) Voltage",
+        "description": "V (T-R)",
         "access_mode": "R",
         "unit": "V",
         "format": "float",
-        "formula": "{AI.1018}*(10**({AI.2000}))"
+        "formula": "{AI.1018}*(10**({AO.2000}))"
     },
     {
         "func_code": "AI",
         "reason": "",
-        "description": "V (R-N) Voltage",
+        "description": "V (R-N)",
         "access_mode": "R",
         "unit": "V",
         "format": "float",
-        "formula": "{AI.1019}*(10**({AI.2000}))"
+        "formula": "{AI.1019}*(10**({AO.2000}))"
     },
     {
         "func_code": "AI",
         "reason": "",
-        "description": "V (S-N) Voltage",
+        "description": "V (S-N)",
         "access_mode": "R",
         "unit": "V",
         "format": "float",
-        "formula": "{AI.1020}*(10**({AI.2000}))"
+        "formula": "{AI.1020}*(10**({AO.2000}))"
     },
     {
         "func_code": "AI",
         "reason": "",
-        "description": "V (T-N) Voltage",
+        "description": "V (T-N)",
         "access_mode": "R",
         "unit": "V",
         "format": "float",
-        "formula": "{AI.1021}*(10**({AI.2000}))"
+        "formula": "{AI.1021}*(10**({AO.2000}))"
     },
     {
         "func_code": "AI",
         "reason": "",
-        "description": "I (R) Current",
+        "description": "I (R)",
         "access_mode": "R",
         "unit": "A",
         "format": "float",
-        "formula": "{AI.1022}*(10**({AI.2001}))"
+        "formula": "{AI.1022}*(10**({AO.2001}))"
     },
     {
         "func_code": "AI",
         "reason": "",
-        "description": "I (S) Current",
+        "description": "I (S)",
         "access_mode": "R",
         "unit": "A",
         "format": "float",
-        "formula": "{AI.1023}*(10**({AI.2001}))"
+        "formula": "{AI.1023}*(10**({AO.2001}))"
     },
     {
         "func_code": "AI",
         "reason": "",
-        "description": "I (T) Current",
+        "description": "I (T)",
         "access_mode": "R",
         "unit": "A",
         "format": "float",
-        "formula": "{AI.1024}*(10**({AI.2001}))"
+        "formula": "{AI.1024}*(10**({AO.2001}))"
     },
     {
         "func_code": "AI",
@@ -177,93 +177,93 @@
         "access_mode": "R",
         "unit": "A",
         "format": "float",
-        "formula": "{AI.1025}*(10**({AI.2001}))"
+        "formula": "{AI.1025}*(10**({AO.2001}))"
     },
     {
         "func_code": "AI",
         "reason": "",
-        "description": "W (R) Real power Phase R",
+        "description": "W (R)",
         "access_mode": "R",
         "unit": "W",
         "format": "float",
-        "formula": "{AI.1026}*(10**({AI.2002}))"
+        "formula": "{AI.1026}*(10**({AO.2002}))"
     },
     {
         "func_code": "AI",
         "reason": "",
-        "description": "W (S) Real power Phase S",
+        "description": "W (S)",
         "access_mode": "R",
         "unit": "W",
         "format": "float",
-        "formula": "{AI.1027}*(10**({AI.2002}))"
+        "formula": "{AI.1027}*(10**({AO.2002}))"
     },
     {
         "func_code": "AI",
         "reason": "",
-        "description": "W (T) Real power Phase T",
+        "description": "W (T)",
         "access_mode": "R",
         "unit": "W",
         "format": "float",
-        "formula": "{AI.1028}*(10**({AI.2002}))"
+        "formula": "{AI.1028}*(10**({AO.2002}))"
     },
     {
         "func_code": "AI",
         "reason": "",
-        "description": "Var (R) Reactive power Phase R",
+        "description": "Var (R)",
         "access_mode": "R",
         "unit": "Var",
         "format": "float",
-        "formula": "{AI.1029}*(10**({AI.2002}))"
+        "formula": "{AI.1029}*(10**({AO.2002}))"
     },
     {
         "func_code": "AI",
         "reason": "",
-        "description": "Var (S) Reactive power Phase S",
+        "description": "Var (S)",
         "access_mode": "R",
         "unit": "Var",
         "format": "float",
-        "formula": "{AI.1030}*(10**({AI.2002}))"
+        "formula": "{AI.1030}*(10**({AO.2002}))"
     },
     {
         "func_code": "AI",
         "reason": "",
-        "description": "Var (T) Reactive power Phase T",
+        "description": "Var (T)",
         "access_mode": "R",
         "unit": "Var",
         "format": "float",
-        "formula": "{AI.1031}*(10**({AI.2002}))"
+        "formula": "{AI.1031}*(10**({AO.2002}))"
     },
     {
         "func_code": "AI",
         "reason": "",
-        "description": "VA (R) Apparent power Phase R",
+        "description": "VA (R)",
         "access_mode": "R",
         "unit": "VA",
         "format": "float",
-        "formula": "{AI.1032}*(10**({AI.2002}))"
+        "formula": "{AI.1032}*(10**({AO.2002}))"
     },
     {
         "func_code": "AI",
         "reason": "",
-        "description": "VA (S) Apparent power Phase S",
+        "description": "VA (S)",
         "access_mode": "R",
         "unit": "VA",
         "format": "float",
-        "formula": "{AI.1033}*(10**({AI.2002}))"
+        "formula": "{AI.1033}*(10**({AO.2002}))"
     },
     {
         "func_code": "AI",
         "reason": "",
-        "description": "VA (T) Apparent power Phase T",
+        "description": "VA (T)",
         "access_mode": "R",
         "unit": "VA",
         "format": "float",
-        "formula": "{AI.1034}*(10**({AI.2002}))"
+        "formula": "{AI.1034}*(10**({AO.2002}))"
     },
     {
         "func_code": "AI",
         "reason": "",
-        "description": "Pf (R) Power factor Phase R",
+        "description": "Pf (R)",
         "access_mode": "R",
         "unit": "COSθ",
         "format": "float",
@@ -272,7 +272,7 @@
     {
         "func_code": "AI",
         "reason": "",
-        "description": "Pf (S) Power factor Phase S",
+        "description": "Pf (S)",
         "access_mode": "R",
         "unit": "COSθ",
         "format": "float",
@@ -281,46 +281,91 @@
     {
         "func_code": "AI",
         "reason": "",
-        "description": "Pf (T) Power factor Phase T",
+        "description": "Pf (T)",
         "access_mode": "R",
         "unit": "COSθ",
         "format": "float",
         "formula": "{AI.1037}*0.001"
     },
     {
-        "func_code": "DO",
+        "func_code": "AI",
         "reason": "",
-        "description": "Relay status H1",
+        "description": "Relay H1 status",
         "access_mode": "R",
-        "unit": "N",
+        "unit": "boolean",
         "format": "bool",
-        "formula": "{DO.1038.0}"
+        "formula": "{AI.1038}.0"
     },
     {
-        "func_code": "DO",
+        "func_code": "AI",
         "reason": "",
-        "description": "Relay status H2",
+        "description": "Relay H2 status",
         "access_mode": "R",
-        "unit": "N",
+        "unit": "boolean",
         "format": "bool",
-        "formula": "{DO.1038.1}"
+        "formula": "{AI.1038}.1"
     },
     {
-        "func_code": "DI",
+        "func_code": "AI",
         "reason": "",
         "description": "Digital input 1",
         "access_mode": "R",
-        "unit": "N",
+        "unit": "boolean",
         "format": "bool",
-        "formula": "{DI.1039.0}"
+        "formula": "{AI.1039}.0"
     },
     {
-        "func_code": "DI",
+        "func_code": "AI",
         "reason": "",
         "description": "Digital input 2",
         "access_mode": "R",
-        "unit": "N",
+        "unit": "boolean",
         "format": "bool",
-        "formula": "{DI.1039.1}"
+        "formula": "{AI.1039}.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Voltage scale factor V",
+        "access_mode": "R",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.2000}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Current scale factor A",
+        "access_mode": "R",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.2001}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Watt/Var/VA scale factor E",
+        "access_mode": "R",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.2002}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "PT (Voltage Ratio)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.2004}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "CT (Current Ratio)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.2005}"
     }
 ]

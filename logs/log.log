@@ -7,3 +7,24 @@
 2025-08-05 15:34:43.125 | DEBUG    | __main__:<module>:109 - model=<OpenaiModel.O3: 'o3'>
 2025-08-05 15:36:57.359 | DEBUG    | __main__:<module>:177 - Tokens: ▲6308 ▼6897
 2025-08-05 15:36:57.360 | DEBUG    | __main__:<module>:178 - 花費 $0.067792 USD
+2025-08-05 16:00:06.325 | DEBUG    | __main__:<module>:109 - model=<OpenaiModel.O3: 'o3'>
+2025-08-05 16:00:19.399 | DEBUG    | __main__:<module>:190 - Tokens: ▲5505 ▼26
+2025-08-05 16:00:19.399 | DEBUG    | __main__:<module>:191 - 花費 $0.011218 USD
+2025-08-05 16:00:31.195 | DEBUG    | __main__:<module>:109 - model=<OpenaiModel.O4_MINI: 'o4-mini'>
+2025-08-05 16:02:15.210 | DEBUG    | __main__:<module>:190 - Tokens: ▲7065 ▼7936
+2025-08-05 16:02:15.210 | DEBUG    | __main__:<module>:191 - 花費 $0.042690 USD
+2025-08-05 16:03:21.190 | DEBUG    | __main__:<module>:109 - model=<OpenaiModel.O4_MINI: 'o4-mini'>
+2025-08-05 16:04:47.215 | DEBUG    | __main__:<module>:190 - Tokens: ▲14179 ▼7448
+2025-08-05 16:04:47.216 | DEBUG    | __main__:<module>:191 - 花費 $0.048368 USD
+2025-08-05 16:09:16.269 | DEBUG    | __main__:<module>:109 - model=<OpenaiModel.O4_MINI: 'o4-mini'>
+2025-08-05 16:09:49.076 | DEBUG    | __main__:<module>:190 - Tokens: ▲30580 ▼1562
+2025-08-05 16:09:49.081 | DEBUG    | __main__:<module>:191 - 花費 $0.040511 USD
+2025-08-05 16:09:57.567 | DEBUG    | __main__:<module>:109 - model=<OpenaiModel.O4_MINI: 'o4-mini'>
+2025-08-05 16:11:14.596 | DEBUG    | __main__:<module>:190 - Tokens: ▲30580 ▼5961
+2025-08-05 16:11:14.598 | DEBUG    | __main__:<module>:191 - 花費 $0.059866 USD
+2025-08-05 16:20:06.320 | DEBUG    | __main__:<module>:109 - model=<OpenaiModel.O4_MINI: 'o4-mini'>
+2025-08-05 16:20:30.417 | DEBUG    | __main__:<module>:189 - Tokens: ▲30632 ▼2066
+2025-08-05 16:20:30.418 | DEBUG    | __main__:<module>:190 - 花費 $0.042786 USD
+2025-08-05 16:25:20.709 | DEBUG    | __main__:<module>:109 - model=<OpenaiModel.O3: 'o3'>
+2025-08-05 16:28:36.791 | DEBUG    | __main__:<module>:189 - Tokens: ▲27435 ▼7889
+2025-08-05 16:28:36.792 | DEBUG    | __main__:<module>:190 - 花費 $0.117982 USD

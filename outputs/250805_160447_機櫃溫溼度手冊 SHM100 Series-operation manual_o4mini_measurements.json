@@ -1,0 +1,398 @@
+[
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Status of Local ESI Contact",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.0}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Status of Window/Door",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.1}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Status of Cooling/Heating Control Output",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.2}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Status of Relay 1",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.3}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Status of Relay 2",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.4}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Status of Relay 3",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.5}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Status of Relay 4",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.6}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Status of Relay 5",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.7}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Status of Relay 6",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.8}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Status of Relay 7",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.9}"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Current Temperature Reading",
+        "access_mode": "R",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AI.0}*0.1"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Current Relative Humidity",
+        "access_mode": "R",
+        "unit": "%RH",
+        "format": "float",
+        "formula": "{AI.1}*0.1"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Current Dewpoint Temperature",
+        "access_mode": "R",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AI.2}*0.1"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Current Built-in Temperature Sensor Reading",
+        "access_mode": "R",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AI.3}*0.1"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Current Remote Temperature Sensor Reading",
+        "access_mode": "R",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AI.4}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Set Point Temperature (SP)",
+        "access_mode": "R/W",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AO.0}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Temperature Unit Selection",
+        "access_mode": "R/W",
+        "unit": "enum (0: °C, 1: °F)",
+        "format": "int",
+        "formula": "{AO.1}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Fan Mode",
+        "access_mode": "R/W",
+        "unit": "enum (0: Auto,1: Low,2: Med.,3: Hi)",
+        "format": "int",
+        "formula": "{AO.2}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Assigned Current Temperature",
+        "access_mode": "R/W",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AO.3}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Working Mode",
+        "access_mode": "R/W",
+        "unit": "enum (0: Cool,1: Heat,2: Vent @Cool,3: Vent @Heat)",
+        "format": "int",
+        "formula": "{AO.4}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Sleep Mode",
+        "access_mode": "R/W",
+        "unit": "enum (0: Disable,1:0 Hr,2:0.5 Hr,3:1 Hr,4:1.5 Hr,5:2 Hr)",
+        "format": "int",
+        "formula": "{AO.5}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Timer Off Countdown",
+        "access_mode": "R/W",
+        "unit": "Hours",
+        "format": "int",
+        "formula": "{AO.6}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Running Time of Valve (Hr)",
+        "access_mode": "R/W",
+        "unit": "Hr",
+        "format": "int",
+        "formula": "{AO.7}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Running Time of Valve (Min)",
+        "access_mode": "R/W",
+        "unit": "Min",
+        "format": "int",
+        "formula": "{AO.8}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Running Time of Valve (Sec)",
+        "access_mode": "R/W",
+        "unit": "Sec",
+        "format": "int",
+        "formula": "{AO.9}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Unoccupied (ESI) Cooling Setpoint",
+        "access_mode": "R/W",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AO.10}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Unoccupied (ESI) Heating Setpoint",
+        "access_mode": "R/W",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AO.11}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Integral Time and Output Cycle",
+        "access_mode": "R/W",
+        "unit": "Sec",
+        "format": "int",
+        "formula": "{AO.12}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Not Used",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.13}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Not Used",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.14}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Low Limit for Set-Point Temperature",
+        "access_mode": "R/W",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AO.15}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "High Limit for Set-Point Temperature",
+        "access_mode": "R/W",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AO.16}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Offset for Temperature Reading",
+        "access_mode": "R/W",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AO.17}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Offset for Humidity Reading",
+        "access_mode": "R/W",
+        "unit": "%RH",
+        "format": "float",
+        "formula": "{AO.18}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Lock MODE Button",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "bool",
+        "formula": "{AO.19.0}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Lock Down Button",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "bool",
+        "formula": "{AO.19.1}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Lock UP Button",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "bool",
+        "formula": "{AO.19.2}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "ESI Contact Definition",
+        "access_mode": "R/W",
+        "unit": "enum (0: N.O.,1: N.C.)",
+        "format": "int",
+        "formula": "{AO.20}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Temperature Source Selection (RS)",
+        "access_mode": "R/W",
+        "unit": "enum (0: built-in,1: remote,2: Modbus)",
+        "format": "int",
+        "formula": "{AO.21}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Display Value Selection",
+        "access_mode": "R/W",
+        "unit": "enum (see manual)",
+        "format": "int",
+        "formula": "{AO.22}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Door/Window Contact Definition",
+        "access_mode": "R/W",
+        "unit": "enum (0: N.O.,1: N.C.)",
+        "format": "int",
+        "formula": "{AO.23}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Baud Rate",
+        "access_mode": "R/W",
+        "unit": "bps",
+        "format": "int",
+        "formula": "{AO.24}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Parity/Data/Stop Bits",
+        "access_mode": "R/W",
+        "unit": "enum (0: E81,1: O81,2: N82,3: N81)",
+        "format": "int",
+        "formula": "{AO.25}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Modbus Node ID",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.26}"
+    }
+]
