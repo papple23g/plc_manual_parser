@@ -1,0 +1,137 @@
+[
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Output load rate",
+        "access_mode": "R",
+        "unit": "%",
+        "format": "int",
+        "formula": "{AO.64}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Output load rate L1",
+        "access_mode": "R",
+        "unit": "%",
+        "format": "int",
+        "formula": "{AO.65}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Output load rate L2",
+        "access_mode": "R",
+        "unit": "%",
+        "format": "int",
+        "formula": "{AO.66}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Output load rate L3",
+        "access_mode": "R",
+        "unit": "%",
+        "format": "int",
+        "formula": "{AO.67}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Output Apparent Power",
+        "access_mode": "R",
+        "unit": "kVA",
+        "format": "float",
+        "formula": "{AO.68}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Output Active Power",
+        "access_mode": "R",
+        "unit": "kW",
+        "format": "float",
+        "formula": "{AO.69}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Output current L1",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "{AO.70}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Output current L2",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "{AO.71}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Output current L3",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "{AO.72}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Output voltage L1",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "int",
+        "formula": "{AO.73}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Output voltage L2",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "int",
+        "formula": "{AO.74}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Output voltage L3",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "int",
+        "formula": "{AO.75}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Output frequency",
+        "access_mode": "R",
+        "unit": "Hz",
+        "format": "float",
+        "formula": "{AO.76}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Output crest factor",
+        "access_mode": "R",
+        "unit": "",
+        "format": "float",
+        "formula": "{AO.77}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Ambient Temperature",
+        "access_mode": "R",
+        "unit": "°C",
+        "format": "float",
+        "formula": "{AO.78}*0.1"
+    }
+]

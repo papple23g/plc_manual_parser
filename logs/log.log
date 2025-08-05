@@ -28,3 +28,19 @@
 2025-08-05 16:25:20.709 | DEBUG    | __main__:<module>:109 - model=<OpenaiModel.O3: 'o3'>
 2025-08-05 16:28:36.791 | DEBUG    | __main__:<module>:189 - Tokens: ▲27435 ▼7889
 2025-08-05 16:28:36.792 | DEBUG    | __main__:<module>:190 - 花費 $0.117982 USD
+2025-08-05 17:42:47.264 | DEBUG    | __main__:<module>:319 - pdf_path.name='機櫃溫溼度手冊 SHM100 Series-operation manual.pdf'
+2025-08-05 17:42:47.271 | DEBUG    | __main__:<module>:327 - model=<OpenaiModel.O3: 'o3'>
+2025-08-05 17:45:09.264 | DEBUG    | __main__:<module>:402 - Tokens: ▲20739 ▼4798
+2025-08-05 17:45:09.265 | DEBUG    | __main__:<module>:403 - 花費 $0.079862 USD
+2025-08-05 17:57:46.279 | DEBUG    | __main__:<module>:319 - pdf_path.name='智慧型電錶點位.pdf'
+2025-08-05 17:57:46.291 | DEBUG    | __main__:<module>:327 - model=<OpenaiModel.O4_MINI: 'o4-mini'>
+2025-08-05 17:58:45.322 | DEBUG    | __main__:<module>:402 - Tokens: ▲15015 ▼5799
+2025-08-05 17:58:45.323 | DEBUG    | __main__:<module>:403 - 花費 $0.042032 USD
+2025-08-05 17:59:26.026 | DEBUG    | __main__:<module>:319 - pdf_path.name='智慧型電錶點位.pdf'
+2025-08-05 17:59:26.032 | DEBUG    | __main__:<module>:327 - model=<OpenaiModel.O3: 'o3'>
+2025-08-05 18:04:11.416 | DEBUG    | __main__:<module>:319 - pdf_path.name='智慧型電錶點位.pdf'
+2025-08-05 18:04:11.420 | DEBUG    | __main__:<module>:327 - model=<OpenaiModel.O3: 'o3'>
+2025-08-05 18:10:29.322 | DEBUG    | __main__:<module>:329 - pdf_path.name='智慧型電錶點位.pdf'
+2025-08-05 18:10:29.328 | DEBUG    | __main__:<module>:337 - model=<OpenaiModel.O3: 'o3'>
+2025-08-05 18:12:17.924 | DEBUG    | __main__:<module>:412 - Tokens: ▲6882 ▼6111
+2025-08-05 18:12:17.925 | DEBUG    | __main__:<module>:413 - 花費 $0.062652 USD

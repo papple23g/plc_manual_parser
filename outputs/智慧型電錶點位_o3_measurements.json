@@ -1,0 +1,650 @@
+[
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Σ Voltage",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "{AI.1000}*(10**({AI.2000}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Σ Current",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "{AI.1001}*(10**({AI.2001}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Σ Watt",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "{AI.1002}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Σ Var",
+        "access_mode": "R",
+        "unit": "Var",
+        "format": "float",
+        "formula": "{AI.1003}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Σ VA",
+        "access_mode": "R",
+        "unit": "VA",
+        "format": "float",
+        "formula": "{AI.1004}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Σ Power-factor",
+        "access_mode": "R",
+        "unit": "",
+        "format": "float",
+        "formula": "{AI.1005}*0.001"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Frequency",
+        "access_mode": "R",
+        "unit": "Hz",
+        "format": "float",
+        "formula": "{AI.1006}*0.01"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Σ Watthour",
+        "access_mode": "R",
+        "unit": "Wh",
+        "format": "int",
+        "formula": "{AI.1007}<<(16*3)+{AI.1008}<<(16*2)+{AI.1009}<<(16*1)+{AI.1010}"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Σ Varhour",
+        "access_mode": "R",
+        "unit": "Varh",
+        "format": "int",
+        "formula": "{AI.1011}<<(16*3)+{AI.1012}<<(16*2)+{AI.1013}<<(16*1)+{AI.1014}"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Σ Demand Watt",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "{AI.1015}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Voltage R-S",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "{AI.1016}*(10**({AI.2000}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Voltage S-T",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "{AI.1017}*(10**({AI.2000}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Voltage T-R",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "{AI.1018}*(10**({AI.2000}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Voltage R-N",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "{AI.1019}*(10**({AI.2000}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Voltage S-N",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "{AI.1020}*(10**({AI.2000}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Voltage T-N",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "{AI.1021}*(10**({AI.2000}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Current R",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "{AI.1022}*(10**({AI.2001}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Current S",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "{AI.1023}*(10**({AI.2001}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Current T",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "{AI.1024}*(10**({AI.2001}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Neutral Current",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "{AI.1025}*(10**({AI.2001}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Watt R",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "{AI.1026}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Watt S",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "{AI.1027}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Watt T",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "{AI.1028}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Var R",
+        "access_mode": "R",
+        "unit": "Var",
+        "format": "float",
+        "formula": "{AI.1029}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Var S",
+        "access_mode": "R",
+        "unit": "Var",
+        "format": "float",
+        "formula": "{AI.1030}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Var T",
+        "access_mode": "R",
+        "unit": "Var",
+        "format": "float",
+        "formula": "{AI.1031}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "VA R",
+        "access_mode": "R",
+        "unit": "VA",
+        "format": "float",
+        "formula": "{AI.1032}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "VA S",
+        "access_mode": "R",
+        "unit": "VA",
+        "format": "float",
+        "formula": "{AI.1033}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "VA T",
+        "access_mode": "R",
+        "unit": "VA",
+        "format": "float",
+        "formula": "{AI.1034}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Power-factor R",
+        "access_mode": "R",
+        "unit": "",
+        "format": "float",
+        "formula": "{AI.1035}*0.001"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Power-factor S",
+        "access_mode": "R",
+        "unit": "",
+        "format": "float",
+        "formula": "{AI.1036}*0.001"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Power-factor T",
+        "access_mode": "R",
+        "unit": "",
+        "format": "float",
+        "formula": "{AI.1037}*0.001"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Relay H1 Status",
+        "access_mode": "R",
+        "unit": "bool",
+        "format": "bool",
+        "formula": "{DI.1038.0}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Relay H2 Status",
+        "access_mode": "R",
+        "unit": "bool",
+        "format": "bool",
+        "formula": "{DI.1038.1}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Digital Input 1",
+        "access_mode": "R",
+        "unit": "bool",
+        "format": "bool",
+        "formula": "{DI.1039.0}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Digital Input 2",
+        "access_mode": "R",
+        "unit": "bool",
+        "format": "bool",
+        "formula": "{DI.1039.1}"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Σ Voltage",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "{AI.1050}*(10**({AI.2000}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Σ Current",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "{AI.1051}*(10**({AI.2001}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Σ Watt",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "{AI.1052}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Σ Var",
+        "access_mode": "R",
+        "unit": "Var",
+        "format": "float",
+        "formula": "{AI.1053}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Σ VA",
+        "access_mode": "R",
+        "unit": "VA",
+        "format": "float",
+        "formula": "{AI.1054}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Σ Power-factor",
+        "access_mode": "R",
+        "unit": "",
+        "format": "float",
+        "formula": "{AI.1055}*0.001"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Frequency",
+        "access_mode": "R",
+        "unit": "Hz",
+        "format": "float",
+        "formula": "{AI.1056}*0.01"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Σ Demand Watt",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "{AI.1057}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Voltage R-S",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "{AI.1058}*(10**({AI.2000}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Voltage S-T",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "{AI.1059}*(10**({AI.2000}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Voltage T-R",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "{AI.1060}*(10**({AI.2000}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Voltage R-N",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "{AI.1061}*(10**({AI.2000}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Voltage S-N",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "{AI.1062}*(10**({AI.2000}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Voltage T-N",
+        "access_mode": "R",
+        "unit": "V",
+        "format": "float",
+        "formula": "{AI.1063}*(10**({AI.2000}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Current R",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "{AI.1064}*(10**({AI.2001}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Current S",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "{AI.1065}*(10**({AI.2001}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Current T",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "{AI.1066}*(10**({AI.2001}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Neutral Current",
+        "access_mode": "R",
+        "unit": "A",
+        "format": "float",
+        "formula": "{AI.1067}*(10**({AI.2001}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Watt R",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "{AI.1068}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Watt S",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "{AI.1069}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Watt T",
+        "access_mode": "R",
+        "unit": "W",
+        "format": "float",
+        "formula": "{AI.1070}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Var R",
+        "access_mode": "R",
+        "unit": "Var",
+        "format": "float",
+        "formula": "{AI.1071}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Var S",
+        "access_mode": "R",
+        "unit": "Var",
+        "format": "float",
+        "formula": "{AI.1072}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum Var T",
+        "access_mode": "R",
+        "unit": "Var",
+        "format": "float",
+        "formula": "{AI.1073}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum VA R",
+        "access_mode": "R",
+        "unit": "VA",
+        "format": "float",
+        "formula": "{AI.1074}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum VA S",
+        "access_mode": "R",
+        "unit": "VA",
+        "format": "float",
+        "formula": "{AI.1075}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum VA T",
+        "access_mode": "R",
+        "unit": "VA",
+        "format": "float",
+        "formula": "{AI.1076}*(10**({AI.2002}))"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum PF R",
+        "access_mode": "R",
+        "unit": "",
+        "format": "float",
+        "formula": "{AI.1077}*0.001"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum PF S",
+        "access_mode": "R",
+        "unit": "",
+        "format": "float",
+        "formula": "{AI.1078}*0.001"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Maximum PF T",
+        "access_mode": "R",
+        "unit": "",
+        "format": "float",
+        "formula": "{AI.1079}*0.001"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Voltage Scale-factor",
+        "access_mode": "R",
+        "unit": "10^n",
+        "format": "int",
+        "formula": "{AI.2000}"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Current Scale-factor",
+        "access_mode": "R",
+        "unit": "10^n",
+        "format": "int",
+        "formula": "{AI.2001}"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Watt/Var/VA Scale-factor",
+        "access_mode": "R",
+        "unit": "10^n",
+        "format": "int",
+        "formula": "{AI.2002}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "PT Ratio",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.2004}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "CT Ratio",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.2005}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Power-demand Interval (min)",
+        "access_mode": "R/W",
+        "unit": "min",
+        "format": "int",
+        "formula": "{AO.2006}"
+    }
+]

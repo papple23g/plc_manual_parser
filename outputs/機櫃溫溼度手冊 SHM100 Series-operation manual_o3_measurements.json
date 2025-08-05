@@ -1,0 +1,380 @@
+[
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Local ESI contact status (0: Room Occupied, 1: Room Un-occupied)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.0}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Door / Window status (0: Closed, 1: Open)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.1}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Cooling / Heating control output status (0: Off, 1: On)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.2}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Relay-1 status (0: Off, 1: On)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.3}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Relay-2 status (0: Off, 1: On)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.4}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Relay-3 status (0: Off, 1: On)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.5}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Relay-4 status (0: Off, 1: On)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.6}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Relay-5 status (0: Off, 1: On)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.7}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Relay-6 status (0: Off, 1: On)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.8}"
+    },
+    {
+        "func_code": "DI",
+        "reason": "",
+        "description": "Relay-7 status (0: Off, 1: On)",
+        "access_mode": "R",
+        "unit": "",
+        "format": "bool",
+        "formula": "{DI.9}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Set-point temperature (SP)",
+        "access_mode": "R/W",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AO.0}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Temperature unit selection (0=°C, 1=°F)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.1}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Fan mode (0:Auto 1:Low 2:Med 3:Hi)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.2}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Assigned current temperature (valid if rS = 2)",
+        "access_mode": "R/W",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AO.3}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Working mode (0:Cool 1:Heat 2:Vent@Cool 3:Vent@Heat)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.4}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Sleep setting",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.5}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Timer-off countdown (Hr.; 25 = Disable)",
+        "access_mode": "R/W",
+        "unit": "h",
+        "format": "int",
+        "formula": "{AO.6}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Valve running time ‑ hours",
+        "access_mode": "R/W",
+        "unit": "h",
+        "format": "int",
+        "formula": "{AO.7}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Valve running time ‑ minutes",
+        "access_mode": "R/W",
+        "unit": "min",
+        "format": "int",
+        "formula": "{AO.8}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Valve running time ‑ seconds",
+        "access_mode": "R/W",
+        "unit": "s",
+        "format": "int",
+        "formula": "{AO.9}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Un-occupied cooling set-point",
+        "access_mode": "R/W",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AO.10}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Un-occupied heating set-point",
+        "access_mode": "R/W",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AO.11}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Integral / output-cycle time",
+        "access_mode": "R/W",
+        "unit": "s",
+        "format": "int",
+        "formula": "{AO.12}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Low limit for set-point temperature",
+        "access_mode": "R/W",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AO.15}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "High limit for set-point temperature",
+        "access_mode": "R/W",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AO.16}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Offset for temperature reading",
+        "access_mode": "R/W",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AO.17}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Offset for humidity reading",
+        "access_mode": "R/W",
+        "unit": "%RH",
+        "format": "float",
+        "formula": "{AO.18}*0.1"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "MODE-button lock flag",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "bool",
+        "formula": "{AO.19.0}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "DOWN-button lock flag",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "bool",
+        "formula": "{AO.19.1}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "UP-button lock flag",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "bool",
+        "formula": "{AO.19.2}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "ESI contact definition (0:N.O. 1:N.C.)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.20}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Present-temperature source (0:Built-in 1:Remote 2:Assigned)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.21}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Display mode selection (0-5)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.22}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Door / window contact definition (0:N.O. 1:N.C.)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.23}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Baud-rate selector (0:1200 … 8:115200 bps)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.24}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Parity / data / stop bits (0:E81 1:O81 2:N82 3:N81)",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.25}"
+    },
+    {
+        "func_code": "AO",
+        "reason": "",
+        "description": "Modbus node ID",
+        "access_mode": "R/W",
+        "unit": "",
+        "format": "int",
+        "formula": "{AO.26}"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Current temperature reading",
+        "access_mode": "R",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AI.0}*0.1"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Current relative humidity",
+        "access_mode": "R",
+        "unit": "%RH",
+        "format": "float",
+        "formula": "{AI.1}*0.1"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Current dew-point temperature",
+        "access_mode": "R",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AI.2}*0.1"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Built-in sensor temperature",
+        "access_mode": "R",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AI.3}*0.1"
+    },
+    {
+        "func_code": "AI",
+        "reason": "",
+        "description": "Remote sensor temperature",
+        "access_mode": "R",
+        "unit": "°C/°F",
+        "format": "float",
+        "formula": "{AI.4}*0.1"
+    }
+]
