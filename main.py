@@ -101,12 +101,7 @@ class Measurements(BaseModel):
 
 
 if __name__ == "__main__":
-    model = (
-        # OpenaiModel.GPT_4_1_MINI
-        # OpenaiModel.O4_MINI
-        OpenaiModel.O3
-    )
-    logger.debug(f"{model=}")
+    # ⭐選擇 PDF 文件
     pdf_dir_path = (
         Path(__file__).parent / "pdfs"
         # / "智慧型電錶點位"  # 2頁
@@ -115,6 +110,16 @@ if __name__ == "__main__":
         # / "盈正PDU點位" # 208頁
     )
     pdf_path = next(pdf_dir_path.glob("*.pdf"))
+
+    # ⭐選擇模型
+    model = (
+        # OpenaiModel.GPT_4_1_MINI
+        # OpenaiModel.O4_MINI
+        OpenaiModel.O3
+    )
+    logger.debug(f"{model=}")
+
+    # 開始解析 PDF
     with CLIENT.beta.chat.completions.stream(
         model=model.value,
         response_format=Measurements,
@@ -180,6 +185,7 @@ if __name__ == "__main__":
     if completion.usage is None:
         raise ValueError("Usage data not found in the response.")
 
+    # 計算並輸出 token 使用量和花費
     input_token_count = completion.usage.prompt_tokens
     output_token_count = completion.usage.completion_tokens
     total_price = (
@@ -188,6 +194,8 @@ if __name__ == "__main__":
     )
     logger.debug(f"Tokens: ▲{input_token_count} ▼{output_token_count}")
     logger.debug(f"花費 ${total_price:.6f} USD")
+
+    # 輸出測量結果到 JSON 文件
     now_dt_str = f"{datetime.datetime.now():%y%m%d_%H%M%S}"
     output_measurements_json_path = (
         Path(__file__).parent / "outputs"
