@@ -8,15 +8,15 @@
     ```
 
 ## 使用
-1. 修改 `.env.example` 檔案為 `.env`，並設定 `OPENAI_API_KEY`。
+1. 修改 `.env.example` 檔案為 `.env`，並設定 `OPENAI_API_KEY`
 2. 修改 `main.py` 中的:
-    - `pdf_dir_path` 變數: 選擇要分析的 PDF 文件夾。
-    - `model` 變數: 選擇使用的 OpenAI 模型。
+    - `pdf_dir_path` 變數: 選擇要分析的 PDF 文件夾，位於 `/pdfs` 目錄中
+    - `model` 變數: 選擇使用的 OpenAI 模型
 3. 運行 `main.py`:
     ```bash
     uv run main.py
     ```
-4. 分析結果將保存在 `output` 文件夾中。
+4. 分析結果將保存在 `/output` 目錄中
 
 ## 效果
 - 檔案: `智慧型電錶點位.pdf`:
